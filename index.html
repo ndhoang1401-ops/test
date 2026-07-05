@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A1F1C" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Lộ trình thi Chuyên Hóa - Nguyễn Doãn Hoàng">
-<title>Chuyên Hóa — Nguyễn Doãn Hoàng</title>
+<meta name="description" content="Lộ trình thi Chuyên Hóa + Glow Up Max — Nguyễn Doãn Hoàng">
+<title>Chuyên Hóa + Glow Up — Nguyễn Doãn Hoàng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,1321 +17,280 @@
    CSS CUSTOM PROPERTIES - MOBILE FIRST
    ============================================================ */
 :root{
-  /* Light theme colors */
-  --paper:#FBF8F2;
-  --paper-soft:#F2ECDE;
-  --card:#FFFFFF;
-  --ink:#1E2622;
-  --ink-soft:#5B665F;
-  --ink-faint:#707B73;
-  --line:#E4DBC8;
-  --line-soft:#EEE7D8;
-
-  /* Subject colors */
-  --hoa:#178C6B;       --hoa-soft:#DBEEE5;
-  --toan:#2E50D6;      --toan-soft:#DEE5FB;
-  --anh:#C98A1E;       --anh-soft:#F6E8C8;
-  --de:#6F4E92;        --de-soft:#E9E1F1;
-  --van:#A85D3F;       --van-soft:#EFE0D6;
-  --sport:#1E8C99;     --sport-soft:#DBEFF1;
-  --school:#7C6F5E;    --school-soft:#EAE4D8;
-  --rest:#5B6B82;      --rest-soft:#E2E7EE;
-  --sleep:#3A3F66;     --sleep-soft:#E4E3EF;
-  --meal:#B8862E;      --meal-soft:#F3E8CE;
-  --prep:#6B7560;      --prep-soft:#E5E8DD;
-
-  /* UI tokens */
-  --strip: linear-gradient(90deg,#D9533C,#E8B23D,#178C6B,#2E50D6,#6F4E92);
-  --radius: clamp(10px, 2vw, 14px);
-  --radius-sm: clamp(8px, 1.5vw, 10px);
-  --shadow: 0 1px 2px rgba(30,38,34,.04), 0 4px 16px -6px rgba(30,38,34,.10);
-
-  /* Safe area defaults */
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
-
-  /* MOBILE-FIRST Typography - optimized for portrait */
-  --text-2xs: clamp(0.5625rem, 0.5rem + 0.3vw, 0.625rem);
-  --text-xs: clamp(0.625rem, 0.55rem + 0.4vw, 0.75rem);
-  --text-sm: clamp(0.6875rem, 0.6rem + 0.45vw, 0.875rem);
-  --text-base: clamp(0.75rem, 0.65rem + 0.5vw, 0.9375rem);
-  --text-md: clamp(0.8125rem, 0.7rem + 0.55vw, 1rem);
-  --text-lg: clamp(0.875rem, 0.75rem + 0.6vw, 1.125rem);
-  --text-xl: clamp(0.9375rem, 0.8rem + 0.7vw, 1.25rem);
-  --text-2xl: clamp(1rem, 0.85rem + 0.8vw, 1.375rem);
-  --text-3xl: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
-  --text-4xl: clamp(1.25rem, 1rem + 1.2vw, 2rem);
-
-  /* Spacing scale - mobile first */
-  --space-1: clamp(4px, 0.5vw, 8px);
-  --space-2: clamp(6px, 0.8vw, 12px);
-  --space-3: clamp(8px, 1vw, 16px);
-  --space-4: clamp(10px, 1.5vw, 20px);
-  --space-5: clamp(12px, 2vw, 24px);
-  --space-6: clamp(16px, 2.5vw, 32px);
-  --space-8: clamp(20px, 3vw, 40px);
-  --space-10: clamp(24px, 4vw, 48px);
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  :root{
-    --paper:#1A1F1C;
-    --paper-soft:#222724;
-    --card:#2A2F2C;
-    --ink:#E8EBE7;
-    --ink-soft:#A8ADAA;
-    --ink-faint:#8A938D;
-    --line:#3A3F3C;
-    --line-soft:#333835;
-
-    --hoa-soft:#1A3D33;
-    --toan-soft:#1A2340;
-    --anh-soft:#3D2E14;
-    --de-soft:#2D213D;
-    --van-soft:#3D2219;
-    --sport-soft:#17373D;
-    --school-soft:#2D2A23;
-    --rest-soft:#1F2530;
-    --sleep-soft:#1A1C28;
-    --meal-soft:#3D3018;
-    --prep-soft:#262A21;
-
-    --shadow: 0 1px 2px rgba(0,0,0,.2), 0 4px 16px -6px rgba(0,0,0,.3);
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after{
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============================================================
-   RESET & BASE - Mobile First
-   ============================================================ */
-*,*::before,*::after{
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html{
-  -webkit-text-size-adjust: 100%;
-  -moz-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body{
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.55;
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
-}
-
-img, svg{
-  max-inline-size: 100%;
-  block-size: auto;
-  display: block;
-}
-
-:focus-visible{
-  outline: 2px solid var(--hoa);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-::selection{
-  background: var(--hoa-soft);
-  color: var(--ink);
-}
-
-/* Utility */
-.mono{font-family: 'IBM Plex Mono', monospace;}
-.display{font-family: 'Fraunces', serif;}
-
-.icon{
-  inline-size: 1em;
-  block-size: 1em;
-  vertical-align: -0.125em;
-  flex-shrink: 0;
-}
-.icon-lg{inline-size: 1.5em; block-size: 1.5em;}
-
-.sr-only{
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ============================================================
-   APP LAYOUT
-   ============================================================ */
-.app{
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
-}
-
-/* ============================================================
-   SIGNATURE STRIP
-   ============================================================ */
-.signature-strip{
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
-  block-size: 3px;
-  background: var(--strip);
-  z-index: 200;
-}
-
-/* ============================================================
-   SIDEBAR - Hidden on mobile, visible on desktop
-   ============================================================ */
-.sidebar{
-  display: none;
-}
-
-/* ============================================================
-   MOBILE TABS
-   ============================================================ */
-.mobile-sticky-header{
-  position: sticky;
-  inset-block-start: 3px;
-  z-index: 150;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  padding-block-start: var(--safe-top);
-}
-
-.msh-row{
-  display: flex;
-  align-items: center;
-  border-block-end: 1px dashed var(--line);
-}
-
-.phase-banner{
-  display: none;
-  flex: 1;
-  min-inline-size: 0;
-  border: none;
-  background: transparent;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  text-align: start;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.phase-banner.show{
-  display: flex;
-  align-items: center;
-  gap: clamp(4px, 0.8vw, 6px);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  color: var(--ink);
-  padding: clamp(5px, 0.8vw, 7px) clamp(10px, 1.5vw, 14px);
-}
-.phase-banner:hover{background: var(--line-soft);}
-.phase-banner .pb-streak{
-  margin-inline-start: auto;
-  color: var(--ink-soft);
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.phase-banner .pb-swap{
-  font-size: var(--text-2xs);
-  opacity: 0.55;
-  flex-shrink: 0;
-}
-.msh-row .theme-toggle-btn{
-  margin-inline-end: clamp(8px, 1.5vw, 12px);
-  inline-size: 30px; block-size: 30px;
-}
-
-.mobiletabs{
-  display: flex;
-  gap: clamp(4px, 0.8vw, 6px);
-  overflow-x: auto;
-  padding: clamp(6px, 1vw, 10px) clamp(8px, 1.5vw, 14px);
-  border-block-end: 1px solid var(--line);
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.mobiletabs::-webkit-scrollbar{display: none;}
-
-.mobiletabs .navbtn{
-  white-space: nowrap;
-  inline-size: auto;
-  flex-shrink: 0;
-  scroll-snap-align: start;
-  min-block-size: clamp(38px, 6vw, 44px);
-  min-inline-size: clamp(38px, 6vw, 44px);
-  font-size: var(--text-xs);
-  padding: clamp(6px, 1vw, 10px) clamp(10px, 1.5vw, 14px);
-  gap: clamp(4px, 0.8vw, 8px);
-  display: inline-flex;
-  align-items: center;
-}
-
-.mobiletabs .navbtn .ic{
-  font-size: var(--text-sm);
-  flex-shrink: 0;
-}
-
-/* ============================================================
-   MAIN CONTENT - Mobile First
-   ============================================================ */
-.main{
-  flex: 1;
-  min-inline-size: 0;
-  padding: clamp(10px, 2vw, 16px);
-  padding-block-end: calc(clamp(40px, 8vw, 80px) + var(--safe-bottom));
-  max-inline-size: 100%;
-  overflow-x: hidden;
-}
-
-.panel{display: none;}
-.panel.active{
-  display: block;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn{
-  from{opacity: 0; transform: translateY(2px);}
-  to{opacity: 1; transform: translateY(0);}
-}
-
-/* ============================================================
-   NAV BUTTONS
-   ============================================================ */
-.navbtn{
-  display: flex;
-  align-items: center;
-  text-align: start;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-sm);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 600;
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-  position: relative;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.navbtn:hover{background: var(--line-soft); color: var(--ink);}
-.navbtn:active{opacity: 0.8;}
-
-.navbtn.active{
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-}
-
-/* Active indicator on left for sidebar */
-.navbtn.active::before{
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: 20%;
-  inset-block-end: 20%;
-  inline-size: 3px;
-  border-radius: 3px;
-  background: var(--strip);
-}
-
-/* ============================================================
-   HERO SECTION - Optimized for portrait
-   ============================================================ */
-.hero{
-  background: linear-gradient(160deg, var(--card), var(--paper-soft));
-  border: 1px solid var(--line);
-  border-radius: clamp(12px, 2vw, 20px);
-  padding: clamp(14px, 2.5vw, 24px) clamp(12px, 2vw, 28px);
-  box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
-  margin-block-end: clamp(12px, 2vw, 20px);
-  max-block-size: 85vh;
-  max-block-size: 85dvh;
-}
-
-.hero::after{
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
-  inset-block-end: 0;
-  block-size: 3px;
-  background: var(--strip);
-}
-
-.hero .eyebrow{
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-2xs);
-  letter-spacing: 0.1em;
-  color: var(--hoa);
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-block-end: clamp(2px, 0.5vw, 4px);
-}
-
-.hero h2{
-  font-family: 'Fraunces', serif;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  margin: 0 0 clamp(6px, 1vw, 10px);
-  line-height: 1.2;
-  max-inline-size: 100%;
-}
-
-.hero p.lede{
-  color: var(--ink-soft);
-  font-size: var(--text-xs);
-  max-inline-size: 100%;
-  margin: 0 0 clamp(10px, 1.5vw, 16px);
-  line-height: 1.5;
-}
-
-/* Stats - 2 columns on mobile, 4 on desktop */
-.statrow{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(4px, 0.8vw, 10px);
-}
-
-.stat{
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: clamp(8px, 1.5vw, 14px);
-  padding: clamp(8px, 1.2vw, 12px) clamp(10px, 1.5vw, 16px);
-  min-inline-size: 0;
-}
-
-.stat .num{
-  font-family: 'Fraunces', serif;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.1;
-}
-
-.stat .lab{
-  font-size: var(--text-2xs);
-  color: var(--ink-soft);
-  margin-block-start: 2px;
-  line-height: 1.3;
-}
-
-/* ============================================================
-   SECTION TITLES
-   ============================================================ */
-h3.sectiontitle{
-  font-family: 'Fraunces', serif;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin: clamp(16px, 3vw, 28px) 0 clamp(8px, 1.5vw, 12px);
-  display: flex;
-  align-items: center;
-  gap: clamp(6px, 1vw, 10px);
-  line-height: 1.2;
-}
-
-h3.sectiontitle .dot{
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: 50%;
-  background: var(--hoa);
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-p.lead{
-  color: var(--ink-soft);
-  font-size: var(--text-xs);
-  max-inline-size: 100%;
-  line-height: 1.55;
-  margin-block-end: clamp(8px, 1vw, 12px);
-}
-
-/* ============================================================
-   CARDS - Full width on mobile
-   ============================================================ */
-.card{
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(12px, 1.8vw, 20px) clamp(12px, 2vw, 22px);
-  margin-block-end: clamp(8px, 1.2vw, 14px);
-  inline-size: 100%;
-  overflow: hidden;
-}
-
-/* ============================================================
-   PILLS - Easy to tap
-   ============================================================ */
-.pillrow{
-  display: flex;
-  gap: clamp(4px, 0.8vw, 8px);
-  flex-wrap: nowrap;
-  margin: clamp(8px, 1.2vw, 14px) 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  scroll-behavior: smooth;
-  padding-block-end: 2px;
-}
-
-.pillrow::-webkit-scrollbar{display: none;}
-
-.pill{
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  padding: clamp(6px, 1vw, 8px) clamp(10px, 1.5vw, 14px);
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--paper-soft);
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-  white-space: nowrap;
-  flex-shrink: 0;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  min-block-size: clamp(36px, 6vw, 44px);
-  min-inline-size: clamp(36px, 6vw, 44px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pill:active{opacity: 0.75;}
-.pill:hover{border-color: var(--ink-faint);}
-.pill.active{
-  background: var(--ink);
-  color: var(--card);
-  border-color: var(--ink);
-}
-
-/* ============================================================
-   SCHEDULE TABLE
-   ============================================================ */
-.daynote{
-  font-size: var(--text-2xs);
-  color: var(--ink-soft);
-  background: var(--paper-soft);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-sm);
-  padding: clamp(6px, 1vw, 10px) clamp(8px, 1.2vw, 14px);
-  margin-block-end: clamp(8px, 1.2vw, 14px);
-  line-height: 1.45;
-}
-
-.period-block{margin-block-end: 4px;}
-
-.period-head{
-  display: flex;
-  align-items: center;
-  gap: clamp(4px, 0.8vw, 8px);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: clamp(10px, 2vw, 18px) 0 clamp(4px, 0.8vw, 8px);
-  font-weight: 600;
-}
-
-.period-head .bar{
-  flex: 1;
-  block-size: 1px;
-  background: var(--line);
-}
-
-/* Table wrapper for scroll */
-.schedule-table-wrapper{
-  inline-size: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius-sm);
-}
-
-table.sched{
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-2xs);
-  min-inline-size: 320px;
-}
-
-table.sched tr{border-block-end: 1px solid var(--line-soft);}
-table.sched tr:last-child{border-block-end: none;}
-
-table.sched td{
-  padding: clamp(5px, 0.8vw, 8px) clamp(3px, 0.6vw, 6px);
-  vertical-align: middle;
-}
-
-table.sched td.time{
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-2xs);
-  color: var(--ink-soft);
-  white-space: nowrap;
-  inline-size: clamp(52px, 14vw, 70px);
-}
-
-table.sched td.tag{
-  white-space: nowrap;
-  inline-size: clamp(70px, 18vw, 110px);
-}
-
-table.sched td.note{
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-table.sched td.chk{
-  inline-size: clamp(26px, 6vw, 32px);
-  text-align: center;
-  padding-inline-end: 0;
-}
-
-.rowcheck{
-  appearance: none;
-  -webkit-appearance: none;
-  inline-size: 18px;
-  block-size: 18px;
-  border: 1.5px solid var(--line);
-  border-radius: 5px;
-  background: var(--card);
-  cursor: pointer;
-  display: inline-block;
-  position: relative;
-  vertical-align: middle;
-  flex-shrink: 0;
-}
-.rowcheck:checked{
-  background: var(--hoa);
-  border-color: var(--hoa);
-}
-.rowcheck:checked::after{
-  content: "";
-  position: absolute;
-  inset-inline-start: 5px;
-  inset-block-start: 1px;
-  inline-size: 5px;
-  block-size: 9px;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-table.sched tr.now-row{
-  background: var(--hoa-soft);
-}
-table.sched tr.now-row td.time{
-  color: var(--hoa);
-  font-weight: 700;
-}
-table.sched tr.now-row td.time::before{
-  content: "▶ ";
-}
-
-table.sched tr.row-done td.note{
-  text-decoration: line-through;
-  text-decoration-color: var(--ink-faint);
-  color: var(--ink-soft);
-}
-table.sched tr.row-done td.tag{opacity: 0.55;}
-
-.progress-note{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  color: var(--hoa);
-  background: var(--hoa-soft);
-  border-radius: var(--radius-sm);
-  padding: clamp(6px, 1vw, 10px) clamp(8px, 1.2vw, 14px);
-  margin-block-end: clamp(8px, 1.2vw, 14px);
-  line-height: 1.45;
-}
-.progress-note .pn-count{font-family: 'IBM Plex Mono', monospace;}
-
-.panel-title{font-size: var(--text-2xl); margin: 0 0 6px;}
-
-.todaycard{
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(8px, 1.5vw, 14px);
-}
-.todaycard .tc-info{flex: 1; min-inline-size: 180px;}
-.todaycard .tc-info b{display: block; font-size: var(--text-sm); margin-block-end: 2px; line-height: 1.3;}
-.todaycard .tc-info span{font-size: var(--text-2xs); color: var(--ink-soft); line-height: 1.4;}
-.todaycard .tc-cta{
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
-  font-size: var(--text-xs);
-  padding: clamp(8px, 1.2vw, 10px) clamp(14px, 2vw, 18px);
-  border-radius: 999px;
-  border: none;
-  background: var(--ink);
-  color: var(--card);
-  cursor: pointer;
-  white-space: nowrap;
-  min-block-size: 40px;
-  flex-shrink: 0;
-}
-.todaycard .tc-cta:hover{opacity: .88;}
-.todaycard .tc-meta{
-  flex-basis: 100%;
-  font-size: var(--text-2xs);
-  color: var(--ink-faint);
-}
-
-.tagpill{
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(2px, 0.4vw, 4px);
-  padding: clamp(2px, 0.4vw, 4px) clamp(5px, 0.8vw, 10px);
-  border-radius: 5px;
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* ============================================================
-   LEGEND
-   ============================================================ */
-.legend{
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(4px, 0.8vw, 8px);
-  margin: clamp(6px, 1vw, 12px) 0 clamp(2px, 0.5vw, 4px);
-}
-
-.legend .item{
-  display: flex;
-  align-items: center;
-  gap: clamp(3px, 0.5vw, 5px);
-  font-size: var(--text-2xs);
-  color: var(--ink-soft);
-}
-
-.legend .sw{
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-/* ============================================================
-   ANALYSIS GRID - 1 column on mobile
-   ============================================================ */
-.analysis-grid{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(8px, 1.2vw, 14px);
-}
-
-.analysis-grid .card h4{
-  font-family: 'Fraunces', serif;
-  font-size: var(--text-sm);
-  margin: 0 0 6px;
-  display: flex;
-  gap: 6px;
-  align-items: flex-start;
-  line-height: 1.3;
-}
-
-.analysis-grid .card p,
-.analysis-grid .card li{
-  font-size: var(--text-xs);
-  color: var(--ink-soft);
-  line-height: 1.55;
-}
-
-.analysis-grid .card ul{
-  margin: 0;
-  padding-inline-start: 16px;
-}
-
-/* ============================================================
-   TIMELINE MAP
-   ============================================================ */
-.timeline-map{
-  display: flex;
-  flex-direction: column;
-  margin-block-start: 6px;
-}
-
-.tm-row{
-  display: grid;
-  grid-template-columns: clamp(48px, 15vw, 70px) 1fr;
-  gap: clamp(6px, 1vw, 12px);
-  padding: clamp(5px, 0.8vw, 8px) 0;
-  border-block-end: 1px solid var(--line-soft);
-  align-items: start;
-}
-
-.tm-row .tlab{
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--text-2xs);
-  color: var(--ink-faint);
-  padding-block-start: 2px;
-}
-
-.tm-row .tbody b{
-  display: block;
-  font-size: var(--text-xs);
-  margin-block-end: 2px;
-  line-height: 1.3;
-}
-
-.tm-row .tbody span{
-  font-size: var(--text-2xs);
-  color: var(--ink-soft);
-  line-height: 1.4;
-}
-
-/* ============================================================
-   CALLOUTS
-   ============================================================ */
-.callout{
-  border-inline-start: 3px solid var(--hoa);
-  background: var(--hoa-soft);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: clamp(8px, 1.2vw, 12px) clamp(10px, 1.5vw, 16px);
-  font-size: var(--text-xs);
-  color: var(--hoa);
-  margin: clamp(8px, 1.2vw, 12px) 0;
-  line-height: 1.5;
-  inline-size: 100%;
-}
-
-.callout.warn{
-  border-inline-start-color: var(--anh);
-  background: var(--anh-soft);
-  color: var(--anh);
-}
-
-.callout.cool{
-  border-inline-start-color: var(--rest);
-  background: var(--rest-soft);
-  color: var(--rest);
-}
-
-/* ============================================================
-   BACKGROUND MUSIC
-   ============================================================ */
-.music-frame{
-  position: relative;
-  inline-size: 100%;
-  aspect-ratio: 16/9;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  background: #000;
-}
-.music-frame iframe{
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  border: 0;
-}
-
-.music-meta{
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1.2vw, 12px);
-  margin-block-end: clamp(8px, 1.2vw, 12px);
-}
-.music-meta .mm-emoji{font-size: var(--text-2xl); flex-shrink: 0;}
-.music-meta .mm-text b{display: block; font-size: var(--text-sm); line-height: 1.3;}
-.music-meta .mm-text span{font-size: var(--text-2xs); color: var(--ink-soft);}
-
-/* ============================================================
-   STATISTICS — countdown, progress ring, heatmap
-   ============================================================ */
-.countdown-card{
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.5vw, 16px);
-}
-.countdown-card .cd-icon{color: var(--de); flex-shrink: 0;}
-.countdown-card .cd-body{display: flex; flex-direction: column; min-inline-size: 0;}
-.countdown-card .cd-label{font-size: var(--text-2xs); color: var(--ink-soft); line-height: 1.3;}
-.countdown-card .cd-days{
-  font-family: 'Fraunces', serif;
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--ink);
-}
-.countdown-card .cd-unit{font-size: var(--text-2xs); color: var(--ink-soft);}
-.cd-note{
-  font-size: var(--text-2xs);
-  color: var(--ink-faint);
-  margin-block-start: clamp(8px, 1.2vw, 12px);
-  line-height: 1.5;
-}
-.cd-note code{font-family: 'IBM Plex Mono', monospace; background: var(--paper-soft); padding: 1px 4px; border-radius: 4px;}
-
-.stats-today-inner{
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 20px);
-  flex-wrap: wrap;
-}
-.progress-ring{flex-shrink: 0;}
-.progress-ring-text{
-  font-family: 'Fraunces', serif;
-  font-weight: 600;
-  font-size: 1.4rem;
-  fill: var(--ink);
-}
-.stats-today-inner .st-info{display: flex; flex-direction: column; gap: 6px; min-inline-size: 0;}
-.stats-today-inner .st-info b{font-size: var(--text-sm); line-height: 1.3;}
-.stats-today-inner .st-streak{
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: var(--text-xs); color: var(--ink-soft); font-weight: 600;
-}
-.stats-today-inner .st-streak .icon{color: #E8762C;}
-
-.heatmap-wrap{overflow-x: auto; -webkit-overflow-scrolling: touch; padding-block-end: 2px;}
-.heatmap-grid{
-  display: grid;
-  grid-template-rows: repeat(7, 1fr);
-  grid-auto-flow: column;
-  gap: 3px;
-  inline-size: max-content;
-}
-.hm-cell{
-  inline-size: 11px; block-size: 11px;
-  border-radius: 3px;
-  background: var(--line-soft);
-}
-.hm-empty{background: transparent;}
-.hm-l1{background: var(--hoa-soft);}
-.hm-l2{background: color-mix(in srgb, var(--hoa) 45%, var(--hoa-soft));}
-.hm-l3{background: color-mix(in srgb, var(--hoa) 75%, var(--hoa-soft));}
-.hm-l4{background: var(--hoa);}
-.hm-today{outline: 1.5px solid var(--ink); outline-offset: 1px;}
-
-/* ============================================================
-   THEME TOGGLE — dark mode thủ công (ngoài prefers-color-scheme)
-   ============================================================ */
-:root[data-theme="dark"]{
-  --paper:#1A1F1C; --paper-soft:#222724; --card:#2A2F2C;
-  --ink:#E8EBE7; --ink-soft:#A8ADAA; --ink-faint:#8A938D;
-  --line:#3A3F3C; --line-soft:#333835;
-  --hoa-soft:#1A3D33; --toan-soft:#1A2340; --anh-soft:#3D2E14; --de-soft:#2D213D;
-  --van-soft:#3D2219; --sport-soft:#17373D; --school-soft:#2D2A23; --rest-soft:#1F2530;
-  --sleep-soft:#1A1C28; --meal-soft:#3D3018; --prep-soft:#262A21;
-  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 4px 16px -6px rgba(0,0,0,.3);
-}
-:root[data-theme="light"]{
   --paper:#FBF8F2; --paper-soft:#F2ECDE; --card:#FFFFFF;
   --ink:#1E2622; --ink-soft:#5B665F; --ink-faint:#707B73;
   --line:#E4DBC8; --line-soft:#EEE7D8;
-  --hoa-soft:#DBEEE5; --toan-soft:#DEE5FB; --anh-soft:#F6E8C8; --de-soft:#E9E1F1;
-  --van-soft:#EFE0D6; --sport-soft:#DBEFF1; --school-soft:#EAE4D8; --rest-soft:#E2E7EE;
-  --sleep-soft:#E4E3EF; --meal-soft:#F3E8CE; --prep-soft:#E5E8DD;
-  --shadow: 0 1px 2px rgba(30,38,34,.04), 0 4px 16px -6px rgba(30,38,34,.10);
+  --hoa:#178C6B; --hoa-soft:#DBEEE5;
+  --toan:#2E50D6; --toan-soft:#DEE5FB;
+  --anh:#C98A1E; --anh-soft:#F6E8C8;
+  --de:#6F4E92; --de-soft:#E9E1F1;
+  --van:#A85D3F; --van-soft:#EFE0D6;
+  --sport:#1E8C99; --sport-soft:#DBEFF1;
+  --school:#7C6F5E; --school-soft:#EAE4D8;
+  --rest:#5B6B82; --rest-soft:#E2E7EE;
+  --sleep:#3A3F66; --sleep-soft:#E4E3EF;
+  --meal:#B8862E; --meal-soft:#F3E8CE;
+  --prep:#6B7560; --prep-soft:#E5E8DD;
+  /* Glow Up additions */
+  --glowup:#B5446E; --glowup-soft:#F2DDE8;
+  --gold:#C08A20; --gold-soft:#F5ECCA;
+  --red-flag:#C0392B; --red-soft:#F2DEDE;
+  --ok:#1A8C6E; --ok-soft:#D8EEE8;
+  --warn-mid:#D4851C; --warn-soft:#F5E8CE;
+  --strip:linear-gradient(90deg,#D9533C,#E8B23D,#178C6B,#2E50D6,#B5446E);
+  --radius:clamp(10px,2vw,14px); --radius-sm:clamp(8px,1.5vw,10px);
+  --shadow:0 1px 2px rgba(30,38,34,.04),0 4px 16px -6px rgba(30,38,34,.10);
+  --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px);
+  --text-2xs:clamp(0.5625rem,0.5rem + 0.3vw,0.625rem);
+  --text-xs:clamp(0.625rem,0.55rem + 0.4vw,0.75rem);
+  --text-sm:clamp(0.6875rem,0.6rem + 0.45vw,0.875rem);
+  --text-base:clamp(0.75rem,0.65rem + 0.5vw,0.9375rem);
+  --text-md:clamp(0.8125rem,0.7rem + 0.55vw,1rem);
+  --text-lg:clamp(0.875rem,0.75rem + 0.6vw,1.125rem);
+  --text-xl:clamp(0.9375rem,0.8rem + 0.7vw,1.25rem);
+  --text-2xl:clamp(1rem,0.85rem + 0.8vw,1.375rem);
+  --text-3xl:clamp(1.125rem,0.9rem + 1vw,1.625rem);
+  --text-4xl:clamp(1.25rem,1rem + 1.2vw,2rem);
+  --space-1:clamp(4px,0.5vw,8px); --space-2:clamp(6px,0.8vw,12px);
+  --space-3:clamp(8px,1vw,16px); --space-4:clamp(10px,1.5vw,20px);
+  --space-5:clamp(12px,2vw,24px); --space-6:clamp(16px,2.5vw,32px);
+  --space-8:clamp(20px,3vw,40px); --space-10:clamp(24px,4vw,48px);
 }
-.theme-toggle-btn{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 36px; block-size: 36px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink-soft);
-  cursor: pointer;
-  flex-shrink: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-.theme-toggle-btn:hover{color: var(--ink); border-color: var(--ink-faint);}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer.note{
-  margin-block-start: clamp(20px, 4vw, 40px);
-  padding-block-start: clamp(10px, 1.5vw, 16px);
-  border-block-start: 1px solid var(--line);
-  font-size: var(--text-2xs);
-  color: var(--ink-faint);
-  text-align: center;
-  line-height: 1.5;
-}
-
-/* ============================================================
-   PORTRAIT OPTIMIZATIONS (320-430px)
-   ============================================================ */
-
-/* Base portrait - applies to all phones */
-@media (max-width: 480px) {
-  .hero{
-    padding: clamp(10px, 2vw, 16px) clamp(8px, 1.5vw, 14px);
-    border-radius: clamp(8px, 1.5vw, 14px);
-    margin-block-end: clamp(8px, 1.5vw, 14px);
-  }
-
-  .hero .eyebrow{
-    font-size: var(--text-2xs);
-    letter-spacing: 0.08em;
-  }
-
-  .hero h2{
-    font-size: var(--text-lg);
-    line-height: 1.2;
-  }
-
-  .hero p.lede{
-    font-size: var(--text-2xs);
-    margin-block-end: clamp(8px, 1.2vw, 12px);
-  }
-
-  .statrow{gap: clamp(3px, 0.6vw, 6px);}
-  .stat{
-    padding: clamp(6px, 1vw, 10px) clamp(8px, 1.2vw, 12px);
-    border-radius: clamp(6px, 1vw, 10px);
-  }
-  .stat .num{font-size: var(--text-md);}
-  .stat .lab{font-size: var(--text-2xs);}
-
-  h3.sectiontitle{
-    font-size: var(--text-md);
-    margin: clamp(12px, 2vw, 20px) 0 clamp(6px, 1vw, 10px);
-    gap: 6px;
-  }
-
-  h3.sectiontitle .dot{inline-size: 6px; block-size: 6px;}
-
-  .card{
-    padding: clamp(8px, 1.5vw, 14px) clamp(8px, 1.5vw, 14px);
-    border-radius: clamp(8px, 1.5vw, 12px);
-    margin-block-end: clamp(6px, 1vw, 10px);
-  }
-
-  .analysis-grid{gap: clamp(6px, 1vw, 10px);}
-  .analysis-grid .card h4{font-size: var(--text-xs);}
-  .analysis-grid .card p,
-  .analysis-grid .card li{font-size: var(--text-2xs);}
-
-  .callout{
-    padding: clamp(6px, 1vw, 10px) clamp(8px, 1.2vw, 12px);
-    font-size: var(--text-2xs);
-    border-inline-start-width: 2px;
-    margin: clamp(6px, 1vw, 10px) 0;
-  }
-
-  .daynote{
-    font-size: var(--text-2xs);
-    padding: clamp(4px, 0.8vw, 8px) clamp(6px, 1vw, 10px);
-  }
-
-  .period-head{font-size: var(--text-2xs);}
-  table.sched{min-inline-size: 290px;}
-  table.sched td.time{inline-size: clamp(44px, 12vw, 58px);}
-  table.sched td.tag{inline-size: clamp(60px, 15vw, 90px);}
-
-  .tagpill{
-    font-size: var(--text-2xs);
-    padding: 2px 5px;
-    border-radius: 4px;
-    gap: 2px;
-  }
-
-  .legend{gap: clamp(3px, 0.6vw, 6px);}
-  .legend .item{font-size: var(--text-2xs); gap: 3px;}
-  .legend .sw{inline-size: 6px; block-size: 6px;}
-
-  .tm-row{
-    grid-template-columns: clamp(42px, 13vw, 60px) 1fr;
-    gap: clamp(4px, 0.8vw, 8px);
-    padding: clamp(4px, 0.6vw, 6px) 0;
-  }
-  .tm-row .tlab{font-size: var(--text-2xs);}
-  .tm-row .tbody b{font-size: var(--text-2xs);}
-  .tm-row .tbody span{font-size: var(--text-2xs);}
-
-  .gallerywrap{padding: clamp(8px, 1.2vw, 12px);}
-  .theme-frame{padding: clamp(8px, 1.2vw, 12px);}
-
-  footer.note{
-    margin-block-start: clamp(14px, 3vw, 24px);
-    padding-block-start: clamp(8px, 1vw, 12px);
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#1A1F1C; --paper-soft:#222724; --card:#2A2F2C;
+    --ink:#E8EBE7; --ink-soft:#A8ADAA; --ink-faint:#8A938D;
+    --line:#3A3F3C; --line-soft:#333835;
+    --hoa-soft:#1A3D33; --toan-soft:#1A2340; --anh-soft:#3D2E14; --de-soft:#2D213D;
+    --van-soft:#3D2219; --sport-soft:#17373D; --school-soft:#2D2A23; --rest-soft:#1F2530;
+    --sleep-soft:#1A1C28; --meal-soft:#3D3018; --prep-soft:#262A21;
+    --glowup-soft:#3D1527; --ok-soft:#1A3D33; --red-soft:#3D1A18; --warn-soft:#3D2E14;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 4px 16px -6px rgba(0,0,0,.3);
   }
 }
-
-/* iPhone 14/15/16 portrait: 390-393px */
-@media (min-width: 375px) and (max-width: 430px) {
-  .hero{padding: clamp(12px, 2vw, 18px) clamp(10px, 1.8vw, 16px);}
-  .hero h2{font-size: clamp(1rem, 0.85rem + 0.8vw, 1.25rem);}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
 }
-
-/* Small phones: 320px */
-@media (max-width: 374px) {
-  .hero{padding: 8px 8px; border-radius: 8px;}
-  .hero h2{font-size: var(--text-md);}
-  .hero p.lede{font-size: 0.5625rem;}
-
-  .statrow{gap: 2px;}
-  .stat{padding: 6px 8px; border-radius: 6px;}
-  .stat .num{font-size: var(--text-sm);}
-  .stat .lab{font-size: 0.5rem;}
-
-  .mobiletabs .navbtn{
-    font-size: 0.5625rem;
-    padding: 5px 8px;
-    min-block-size: 32px;
-    min-inline-size: 32px;
-  }
-
-  .pill{
-    font-size: 0.5625rem;
-    padding: 5px 8px;
-    min-block-size: 32px;
-    min-inline-size: 32px;
-  }
-
-  .card{padding: 8px 10px; border-radius: 6px;}
-  .daynote{padding: 4px 6px;}
-  table.sched{min-inline-size: 260px;}
-  table.sched td{padding: 4px 2px;}
-  table.sched td.time{inline-size: 38px; font-size: 0.5rem;}
-  table.sched td.tag{inline-size: 55px;}
-  .tagpill{font-size: 0.5rem; padding: 1px 4px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;min-block-size:100vh;min-block-size:100dvh;}
+img,svg{max-inline-size:100%;block-size:auto;display:block;}
+:focus-visible{outline:2px solid var(--hoa);outline-offset:2px;border-radius:2px;}
+::selection{background:var(--hoa-soft);color:var(--ink);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.display{font-family:'Fraunces',serif;}
+.icon{inline-size:1em;block-size:1em;vertical-align:-0.125em;flex-shrink:0;}
+.icon-lg{inline-size:1.5em;block-size:1.5em;}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.app{display:flex;flex-direction:column;min-block-size:100vh;min-block-size:100dvh;}
+.signature-strip{position:fixed;inset-block-start:0;inset-inline-start:0;inset-inline-end:0;block-size:3px;background:var(--strip);z-index:200;}
+.sidebar{display:none;}
+.mobile-sticky-header{position:sticky;inset-block-start:3px;z-index:150;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-block-start:var(--safe-top);}
+.msh-row{display:flex;align-items:center;border-block-end:1px dashed var(--line);}
+.phase-banner{display:none;flex:1;min-inline-size:0;border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.phase-banner.show{display:flex;align-items:center;gap:clamp(4px,0.8vw,6px);font-size:var(--text-2xs);font-weight:700;color:var(--ink);padding:clamp(5px,0.8vw,7px) clamp(10px,1.5vw,14px);}
+.phase-banner:hover{background:var(--line-soft);}
+.phase-banner .pb-streak{margin-inline-start:auto;color:var(--ink-soft);font-weight:700;white-space:nowrap;flex-shrink:0;}
+.phase-banner .pb-swap{font-size:var(--text-2xs);opacity:.55;flex-shrink:0;}
+.msh-row .theme-toggle-btn{margin-inline-end:clamp(8px,1.5vw,12px);inline-size:30px;block-size:30px;}
+.mobiletabs{display:flex;gap:clamp(4px,0.8vw,6px);overflow-x:auto;padding:clamp(6px,1vw,10px) clamp(8px,1.5vw,14px);border-block-end:1px solid var(--line);scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;}
+.mobiletabs::-webkit-scrollbar{display:none;}
+.mobiletabs .navbtn{white-space:nowrap;inline-size:auto;flex-shrink:0;scroll-snap-align:start;min-block-size:clamp(38px,6vw,44px);min-inline-size:clamp(38px,6vw,44px);font-size:var(--text-xs);padding:clamp(6px,1vw,10px) clamp(10px,1.5vw,14px);gap:clamp(4px,0.8vw,8px);display:inline-flex;align-items:center;}
+.mobiletabs .navbtn .ic{font-size:var(--text-sm);flex-shrink:0;}
+.main{flex:1;min-inline-size:0;padding:clamp(10px,2vw,16px);padding-block-end:calc(clamp(40px,8vw,80px) + var(--safe-bottom));max-inline-size:100%;overflow-x:hidden;}
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(2px);}to{opacity:1;transform:translateY(0);}}
+.navbtn{display:flex;align-items:center;text-align:start;border:none;background:transparent;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:background .15s ease,color .15s ease;position:relative;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+.navbtn:hover{background:var(--line-soft);color:var(--ink);}
+.navbtn:active{opacity:.8;}
+.navbtn.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow);}
+.navbtn.active::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:20%;inset-block-end:20%;inline-size:3px;border-radius:3px;background:var(--strip);}
+.hero{background:linear-gradient(160deg,var(--card),var(--paper-soft));border:1px solid var(--line);border-radius:clamp(12px,2vw,20px);padding:clamp(14px,2.5vw,24px) clamp(12px,2vw,28px);box-shadow:var(--shadow);position:relative;overflow:hidden;margin-block-end:clamp(12px,2vw,20px);}
+.hero::after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;inset-block-end:0;block-size:3px;background:var(--strip);}
+.hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);letter-spacing:.1em;color:var(--hoa);font-weight:600;text-transform:uppercase;margin-block-end:clamp(2px,0.5vw,4px);}
+.hero h2{font-family:'Fraunces',serif;font-size:var(--text-2xl);font-weight:600;margin:0 0 clamp(6px,1vw,10px);line-height:1.2;max-inline-size:100%;}
+.hero p.lede{color:var(--ink-soft);font-size:var(--text-xs);max-inline-size:100%;margin:0 0 clamp(10px,1.5vw,16px);line-height:1.5;}
+.statrow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,0.8vw,10px);}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:clamp(8px,1.5vw,14px);padding:clamp(8px,1.2vw,12px) clamp(10px,1.5vw,16px);min-inline-size:0;}
+.stat .num{font-family:'Fraunces',serif;font-size:var(--text-xl);font-weight:600;color:var(--ink);line-height:1.1;}
+.stat .lab{font-size:var(--text-2xs);color:var(--ink-soft);margin-block-start:2px;line-height:1.3;}
+h3.sectiontitle{font-family:'Fraunces',serif;font-size:var(--text-lg);font-weight:600;margin:clamp(16px,3vw,28px) 0 clamp(8px,1.5vw,12px);display:flex;align-items:center;gap:clamp(6px,1vw,10px);line-height:1.2;}
+h3.sectiontitle .dot{inline-size:7px;block-size:7px;border-radius:50%;background:var(--hoa);display:inline-block;flex-shrink:0;}
+p.lead{color:var(--ink-soft);font-size:var(--text-xs);max-inline-size:100%;line-height:1.55;margin-block-end:clamp(8px,1vw,12px);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(12px,1.8vw,20px) clamp(12px,2vw,22px);margin-block-end:clamp(8px,1.2vw,14px);inline-size:100%;overflow:hidden;}
+.pillrow{display:flex;gap:clamp(4px,0.8vw,8px);flex-wrap:nowrap;margin:clamp(8px,1.2vw,14px) 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;padding-block-end:2px;}
+.pillrow::-webkit-scrollbar{display:none;}
+.pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--text-2xs);font-weight:600;padding:clamp(6px,1vw,8px) clamp(10px,1.5vw,14px);border-radius:999px;border:1px solid var(--line);background:var(--paper-soft);color:var(--ink-soft);cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;flex-shrink:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;min-block-size:clamp(36px,6vw,44px);min-inline-size:clamp(36px,6vw,44px);display:inline-flex;align-items:center;justify-content:center;}
+.pill:active{opacity:.75;}
+.pill:hover{border-color:var(--ink-faint);}
+.pill.active{background:var(--ink);color:var(--card);border-color:var(--ink);}
+.daynote{font-size:var(--text-2xs);color:var(--ink-soft);background:var(--paper-soft);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:clamp(6px,1vw,10px) clamp(8px,1.2vw,14px);margin-block-end:clamp(8px,1.2vw,14px);line-height:1.45;}
+.period-block{margin-block-end:4px;}
+.period-head{display:flex;align-items:center;gap:clamp(4px,0.8vw,8px);font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:clamp(10px,2vw,18px) 0 clamp(4px,0.8vw,8px);font-weight:600;}
+.period-head .bar{flex:1;block-size:1px;background:var(--line);}
+.schedule-table-wrapper{inline-size:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-sm);}
+table.sched{inline-size:100%;border-collapse:collapse;font-size:var(--text-2xs);min-inline-size:320px;}
+table.sched tr{border-block-end:1px solid var(--line-soft);}
+table.sched tr:last-child{border-block-end:none;}
+table.sched td{padding:clamp(5px,0.8vw,8px) clamp(3px,0.6vw,6px);vertical-align:middle;}
+table.sched td.time{font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);color:var(--ink-soft);white-space:nowrap;inline-size:clamp(52px,14vw,70px);}
+table.sched td.tag{white-space:nowrap;inline-size:clamp(70px,18vw,110px);}
+table.sched td.note{color:var(--ink);line-height:1.4;}
+table.sched td.chk{inline-size:clamp(26px,6vw,32px);text-align:center;padding-inline-end:0;}
+.rowcheck{appearance:none;-webkit-appearance:none;inline-size:18px;block-size:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;display:inline-block;position:relative;vertical-align:middle;flex-shrink:0;}
+.rowcheck:checked{background:var(--hoa);border-color:var(--hoa);}
+.rowcheck:checked::after{content:"";position:absolute;inset-inline-start:5px;inset-block-start:1px;inline-size:5px;block-size:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+table.sched tr.now-row{background:var(--hoa-soft);}
+table.sched tr.now-row td.time{color:var(--hoa);font-weight:700;}
+table.sched tr.now-row td.time::before{content:"▶ ";}
+table.sched tr.row-done td.note{text-decoration:line-through;text-decoration-color:var(--ink-faint);color:var(--ink-soft);}
+table.sched tr.row-done td.tag{opacity:.55;}
+.progress-note{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--text-2xs);font-weight:700;color:var(--hoa);background:var(--hoa-soft);border-radius:var(--radius-sm);padding:clamp(6px,1vw,10px) clamp(8px,1.2vw,14px);margin-block-end:clamp(8px,1.2vw,14px);line-height:1.45;}
+.progress-note .pn-count{font-family:'IBM Plex Mono',monospace;}
+.panel-title{font-size:var(--text-2xl);margin:0 0 6px;}
+.todaycard{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,1.5vw,14px);}
+.todaycard .tc-info{flex:1;min-inline-size:180px;}
+.todaycard .tc-info b{display:block;font-size:var(--text-sm);margin-block-end:2px;line-height:1.3;}
+.todaycard .tc-info span{font-size:var(--text-2xs);color:var(--ink-soft);line-height:1.4;}
+.todaycard .tc-cta{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:var(--text-xs);padding:clamp(8px,1.2vw,10px) clamp(14px,2vw,18px);border-radius:999px;border:none;background:var(--ink);color:var(--card);cursor:pointer;white-space:nowrap;min-block-size:40px;flex-shrink:0;}
+.todaycard .tc-cta:hover{opacity:.88;}
+.todaycard .tc-meta{flex-basis:100%;font-size:var(--text-2xs);color:var(--ink-faint);}
+.tagpill{display:inline-flex;align-items:center;gap:clamp(2px,0.4vw,4px);padding:clamp(2px,0.4vw,4px) clamp(5px,0.8vw,10px);border-radius:5px;font-size:var(--text-2xs);font-weight:700;white-space:nowrap;}
+.legend{display:flex;flex-wrap:wrap;gap:clamp(4px,0.8vw,8px);margin:clamp(6px,1vw,12px) 0 clamp(2px,0.5vw,4px);}
+.legend .item{display:flex;align-items:center;gap:clamp(3px,0.5vw,5px);font-size:var(--text-2xs);color:var(--ink-soft);}
+.legend .sw{inline-size:8px;block-size:8px;border-radius:2px;flex-shrink:0;}
+.analysis-grid{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.2vw,14px);}
+.analysis-grid .card h4{font-family:'Fraunces',serif;font-size:var(--text-sm);margin:0 0 6px;display:flex;gap:6px;align-items:flex-start;line-height:1.3;}
+.analysis-grid .card p,.analysis-grid .card li{font-size:var(--text-xs);color:var(--ink-soft);line-height:1.55;}
+.analysis-grid .card ul{margin:0;padding-inline-start:16px;}
+.timeline-map{display:flex;flex-direction:column;margin-block-start:6px;}
+.tm-row{display:grid;grid-template-columns:clamp(48px,15vw,70px) 1fr;gap:clamp(6px,1vw,12px);padding:clamp(5px,0.8vw,8px) 0;border-block-end:1px solid var(--line-soft);align-items:start;}
+.tm-row .tlab{font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);color:var(--ink-faint);padding-block-start:2px;}
+.tm-row .tbody b{display:block;font-size:var(--text-xs);margin-block-end:2px;line-height:1.3;}
+.tm-row .tbody span{font-size:var(--text-2xs);color:var(--ink-soft);line-height:1.4;}
+.callout{border-inline-start:3px solid var(--hoa);background:var(--hoa-soft);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:clamp(8px,1.2vw,12px) clamp(10px,1.5vw,16px);font-size:var(--text-xs);color:var(--hoa);margin:clamp(8px,1.2vw,12px) 0;line-height:1.5;inline-size:100%;}
+.callout.warn{border-inline-start-color:var(--anh);background:var(--anh-soft);color:var(--anh);}
+.callout.cool{border-inline-start-color:var(--rest);background:var(--rest-soft);color:var(--rest);}
+.music-frame{position:relative;inline-size:100%;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#000;}
+.music-frame iframe{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;}
+.music-meta{display:flex;align-items:center;gap:clamp(8px,1.2vw,12px);margin-block-end:clamp(8px,1.2vw,12px);}
+.music-meta .mm-emoji{font-size:var(--text-2xl);flex-shrink:0;}
+.music-meta .mm-text b{display:block;font-size:var(--text-sm);line-height:1.3;}
+.music-meta .mm-text span{font-size:var(--text-2xs);color:var(--ink-soft);}
+.countdown-card{display:flex;align-items:center;gap:clamp(10px,1.5vw,16px);}
+.countdown-card .cd-icon{color:var(--de);flex-shrink:0;}
+.countdown-card .cd-body{display:flex;flex-direction:column;min-inline-size:0;}
+.countdown-card .cd-label{font-size:var(--text-2xs);color:var(--ink-soft);line-height:1.3;}
+.countdown-card .cd-days{font-family:'Fraunces',serif;font-size:var(--text-3xl);font-weight:600;line-height:1.1;color:var(--ink);}
+.countdown-card .cd-unit{font-size:var(--text-2xs);color:var(--ink-soft);}
+.cd-note{font-size:var(--text-2xs);color:var(--ink-faint);margin-block-start:clamp(8px,1.2vw,12px);line-height:1.5;}
+.cd-note code{font-family:'IBM Plex Mono',monospace;background:var(--paper-soft);padding:1px 4px;border-radius:4px;}
+.stats-today-inner{display:flex;align-items:center;gap:clamp(12px,2vw,20px);flex-wrap:wrap;}
+.progress-ring{flex-shrink:0;}
+.progress-ring-text{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;fill:var(--ink);}
+.stats-today-inner .st-info{display:flex;flex-direction:column;gap:6px;min-inline-size:0;}
+.stats-today-inner .st-info b{font-size:var(--text-sm);line-height:1.3;}
+.stats-today-inner .st-streak{display:inline-flex;align-items:center;gap:5px;font-size:var(--text-xs);color:var(--ink-soft);font-weight:600;}
+.stats-today-inner .st-streak .icon{color:#E8762C;}
+.heatmap-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-block-end:2px;}
+.heatmap-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;inline-size:max-content;}
+.hm-cell{inline-size:11px;block-size:11px;border-radius:3px;background:var(--line-soft);}
+.hm-empty{background:transparent;}
+.hm-l1{background:var(--hoa-soft);}
+.hm-l2{background:color-mix(in srgb,var(--hoa) 45%,var(--hoa-soft));}
+.hm-l3{background:color-mix(in srgb,var(--hoa) 75%,var(--hoa-soft));}
+.hm-l4{background:var(--hoa);}
+.hm-today{outline:1.5px solid var(--ink);outline-offset:1px;}
+:root[data-theme="dark"]{--paper:#1A1F1C;--paper-soft:#222724;--card:#2A2F2C;--ink:#E8EBE7;--ink-soft:#A8ADAA;--ink-faint:#8A938D;--line:#3A3F3C;--line-soft:#333835;--hoa-soft:#1A3D33;--toan-soft:#1A2340;--anh-soft:#3D2E14;--de-soft:#2D213D;--van-soft:#3D2219;--sport-soft:#17373D;--school-soft:#2D2A23;--rest-soft:#1F2530;--sleep-soft:#1A1C28;--meal-soft:#3D3018;--prep-soft:#262A21;--glowup-soft:#3D1527;--ok-soft:#1A3D33;--shadow:0 1px 2px rgba(0,0,0,.2),0 4px 16px -6px rgba(0,0,0,.3);}
+:root[data-theme="light"]{--paper:#FBF8F2;--paper-soft:#F2ECDE;--card:#FFFFFF;--ink:#1E2622;--ink-soft:#5B665F;--ink-faint:#707B73;--line:#E4DBC8;--line-soft:#EEE7D8;--hoa-soft:#DBEEE5;--toan-soft:#DEE5FB;--anh-soft:#F6E8C8;--de-soft:#E9E1F1;--van-soft:#EFE0D6;--sport-soft:#DBEFF1;--school-soft:#EAE4D8;--rest-soft:#E2E7EE;--sleep-soft:#E4E3EF;--meal-soft:#F3E8CE;--prep-soft:#E5E8DD;--glowup-soft:#F2DDE8;--shadow:0 1px 2px rgba(30,38,34,.04),0 4px 16px -6px rgba(30,38,34,.10);}
+.theme-toggle-btn{display:inline-flex;align-items:center;justify-content:center;inline-size:36px;block-size:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.theme-toggle-btn:hover{color:var(--ink);border-color:var(--ink-faint);}
+footer.note{margin-block-start:clamp(20px,4vw,40px);padding-block-start:clamp(10px,1.5vw,16px);border-block-start:1px solid var(--line);font-size:var(--text-2xs);color:var(--ink-faint);text-align:center;line-height:1.5;}
+@media(max-width:480px){
+  .hero{padding:clamp(10px,2vw,16px) clamp(8px,1.5vw,14px);border-radius:clamp(8px,1.5vw,14px);}
+  .hero h2{font-size:var(--text-lg);}
+  .hero p.lede{font-size:var(--text-2xs);}
+  .stat{padding:clamp(6px,1vw,10px) clamp(8px,1.2vw,12px);}
+  .stat .num{font-size:var(--text-md);}
+  h3.sectiontitle{font-size:var(--text-md);}
+  .card{padding:clamp(8px,1.5vw,14px);}
+  .callout{font-size:var(--text-2xs);border-inline-start-width:2px;}
+  table.sched{min-inline-size:290px;}
+  table.sched td.time{inline-size:clamp(44px,12vw,58px);}
+  table.sched td.tag{inline-size:clamp(60px,15vw,90px);}
 }
-
-/* ============================================================
-   LANDSCAPE PHONES
-   ============================================================ */
-@media (max-width: 932px) and (orientation: landscape) {
-  .main{padding: clamp(8px, 1.5vw, 14px);}
-
-  .statrow{grid-template-columns: repeat(4, 1fr);}
-
-  .analysis-grid{
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(6px, 1vw, 10px);
-  }
-
-  .hero{padding: clamp(10px, 1.8vw, 18px) clamp(10px, 1.8vw, 20px);}
-  .hero h2{font-size: var(--text-xl);}
-
-  .mobiletabs{
-    padding-block: clamp(4px, 0.8vw, 6px);
-  }
+@media(max-width:374px){
+  .hero{padding:8px 8px;border-radius:8px;}
+  .hero h2{font-size:var(--text-md);}
+  .mobiletabs .navbtn{font-size:.5625rem;padding:5px 8px;min-block-size:32px;min-inline-size:32px;}
+  .pill{font-size:.5625rem;padding:5px 8px;min-block-size:32px;min-inline-size:32px;}
+  .card{padding:8px 10px;}
+  table.sched{min-inline-size:260px;}
+  table.sched td.time{inline-size:38px;font-size:.5rem;}
 }
-
-/* ============================================================
-   TABLET & DESKTOP
-   ============================================================ */
-@media (min-width: 769px) {
-  .app{flex-direction: row;}
-
-  .mobile-sticky-header{display: none;}
-  h1.sr-only{display: none;}
-
-  .sidebar{
-    display: block;
-    inline-size: clamp(200px, 20vw, 260px);
-    min-inline-size: 200px;
-    flex-shrink: 0;
-    padding: clamp(20px, 3vw, 28px) clamp(14px, 2vw, 18px) 18px;
-    border-inline-end: 1px solid var(--line);
-    background: var(--paper-soft);
-    position: sticky;
-    inset-block-start: 0;
-    block-size: 100vh;
-    block-size: 100dvh;
-    overflow-y: auto;
-  }
-
-  .brand{
-    padding: 0 6px 22px;
-  }
-
-  .brand .eyebrow{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-    color: var(--hoa);
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  .brand h1{
-    font-family: 'Fraunces', serif;
-    font-size: var(--text-2xl);
-    font-weight: 600;
-    margin: 6px 0 4px;
-    line-height: 1.15;
-    color: var(--ink);
-  }
-
-  .brand p{
-    font-size: var(--text-xs);
-    color: var(--ink-soft);
-  }
-
-  .navgroup{margin-block-start: 10px;}
-
-  .navbtn{
-    inline-size: 100%;
-    padding: clamp(10px, 1.5vw, 12px);
-    margin-block-end: 4px;
-    font-size: var(--text-sm);
-    gap: 10px;
-    min-block-size: 44px;
-    min-inline-size: 44px;
-  }
-
-  .navbtn .ic{font-size: var(--text-md);}
-
-  .sidebar-foot{
-    margin-block-start: 22px;
-    padding: clamp(10px, 1.5vw, 14px);
-    border-radius: var(--radius-sm);
-    background: var(--card);
-    border: 1px solid var(--line);
-    font-size: var(--text-xs);
-    color: var(--ink-soft);
-  }
-
-  .sidebar-foot b{color: var(--ink);}
-
-  .phase-swap-btn{
-    margin-block-start: 8px;
-    font-size: var(--text-2xs);
-    font-weight: 600;
-    background: var(--paper-soft);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 10px;
-    cursor: pointer;
-    color: var(--ink-soft);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-  .phase-swap-btn:hover{border-color: var(--ink-faint); color: var(--ink);}
-
-  .main{
-    padding: clamp(20px, 3vw, 32px) clamp(16px, 4vw, 40px) clamp(60px, 8vw, 80px);
-    max-inline-size: 980px;
-  }
-
-  .statrow{grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));}
-  .analysis-grid{grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));}
-  .hero{padding: clamp(20px, 3vw, 32px) clamp(18px, 3vw, 34px);}
-  .hero h2{font-size: var(--text-3xl);}
-
-  table.sched{min-inline-size: 400px;}
-  table.sched td.time{inline-size: clamp(60px, 12vw, 78px);}
-  table.sched td.tag{inline-size: clamp(90px, 18vw, 150px);}
+@media(max-width:932px) and (orientation:landscape){
+  .main{padding:clamp(8px,1.5vw,14px);}
+  .statrow{grid-template-columns:repeat(4,1fr);}
+  .analysis-grid{grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,10px);}
 }
-
-/* Desktop wide */
-@media (min-width: 1024px) {
-  .analysis-grid{grid-template-columns: 1fr 1fr;}
+@media(min-width:769px){
+  .app{flex-direction:row;}
+  .mobile-sticky-header{display:none;}
+  h1.sr-only{display:none;}
+  .sidebar{display:block;inline-size:clamp(200px,20vw,260px);min-inline-size:200px;flex-shrink:0;padding:clamp(20px,3vw,28px) clamp(14px,2vw,18px) 18px;border-inline-end:1px solid var(--line);background:var(--paper-soft);position:sticky;inset-block-start:0;block-size:100vh;block-size:100dvh;overflow-y:auto;}
+  .brand{padding:0 6px 22px;}
+  .brand .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:var(--text-xs);letter-spacing:.12em;color:var(--hoa);text-transform:uppercase;font-weight:600;}
+  .brand h1{font-family:'Fraunces',serif;font-size:var(--text-2xl);font-weight:600;margin:6px 0 4px;line-height:1.15;color:var(--ink);}
+  .brand p{font-size:var(--text-xs);color:var(--ink-soft);}
+  .navgroup{margin-block-start:10px;}
+  .navbtn{inline-size:100%;padding:clamp(10px,1.5vw,12px);margin-block-end:4px;font-size:var(--text-sm);gap:10px;min-block-size:44px;min-inline-size:44px;}
+  .navbtn .ic{font-size:var(--text-md);}
+  .sidebar-foot{margin-block-start:22px;padding:clamp(10px,1.5vw,14px);border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line);font-size:var(--text-xs);color:var(--ink-soft);}
+  .sidebar-foot b{color:var(--ink);}
+  .phase-swap-btn{margin-block-start:8px;font-size:var(--text-2xs);font-weight:600;background:var(--paper-soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;color:var(--ink-soft);font-family:'Plus Jakarta Sans',sans-serif;}
+  .phase-swap-btn:hover{border-color:var(--ink-faint);color:var(--ink);}
+  .main{padding:clamp(20px,3vw,32px) clamp(16px,4vw,40px) clamp(60px,8vw,80px);max-inline-size:980px;}
+  .statrow{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
+  .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));}
+  .hero{padding:clamp(20px,3vw,32px) clamp(18px,3vw,34px);}
+  .hero h2{font-size:var(--text-3xl);}
+  table.sched{min-inline-size:400px;}
+  table.sched td.time{inline-size:clamp(60px,12vw,78px);}
+  table.sched td.tag{inline-size:clamp(90px,18vw,150px);}
 }
-
-/* ============================================================
-   ORIENTATION HANDLING
-   ============================================================ */
-@media (orientation: portrait) {
-  .main{overflow-x: hidden;}
-}
-
-/* ============================================================
-   ACCESSIBILITY
-   ============================================================ */
-@media (forced-colors: active) {
-  .navbtn.active{border: 2px solid ButtonText;}
-  .pill.active{border: 2px solid ButtonText;}
-  .callout{border-inline-start: 3px solid ButtonText;}
-}
+@media(min-width:1024px){.analysis-grid{grid-template-columns:1fr 1fr;}}
+@media(forced-colors:active){.navbtn.active{border:2px solid ButtonText;}.pill.active{border:2px solid ButtonText;}.callout{border-inline-start:3px solid ButtonText;}}
 </style>
 </head>
 <body>
 <div class="signature-strip" role="presentation" aria-hidden="true"></div>
-<h1 class="sr-only">Lộ trình thi Chuyên Hóa — Nguyễn Doãn Hoàng</h1>
+<h1 class="sr-only">Lộ trình thi Chuyên Hóa + Glow Up — Nguyễn Doãn Hoàng</h1>
 <div class="app">
-
-  <!-- SIDEBAR (desktop) -->
   <nav class="sidebar" id="sidebarNav" aria-label="Điều hướng chính">
     <div class="brand">
-      <div class="eyebrow">Lộ trình thi chuyên</div>
+      <div class="eyebrow">Lộ trình cá nhân</div>
       <h1>Nguyễn Doãn Hoàng</h1>
-      <p>🎯 Mục tiêu: Đỗ Chuyên Hóa — Quốc Học Huế</p>
+      <p>🎯 Chuyên Hóa — Quốc Học Huế</p>
     </div>
     <div class="navgroup" id="navgroup" role="tablist" aria-label="Danh mục"></div>
     <div class="sidebar-foot" id="sidebarFoot"></div>
   </nav>
-
-  <!-- MOBILE STICKY HEADER: trạng thái + tabs -->
   <div class="mobile-sticky-header">
     <div class="msh-row">
-      <button type="button" class="phase-banner" id="phaseBanner" aria-label="Trạng thái lịch hiện tại — bấm để đổi chế độ Hè/Năm học nếu không khớp thực tế"></button>
+      <button type="button" class="phase-banner" id="phaseBanner" aria-label="Trạng thái lịch hiện tại"></button>
       <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Đổi giao diện sáng/tối"></button>
     </div>
     <div class="mobiletabs" id="mobileNav" role="tablist" aria-label="Danh mục"></div>
   </div>
-
-  <!-- MAIN CONTENT -->
   <main class="main" id="main" role="main"></main>
 </div>
-
 <script>
-/* ============================================================
-   MODULE: ICONS
-   Bộ icon SVG dạng nét (stroke) thay cho emoji ở những chỗ mang
-   tính chức năng: điều hướng, nhãn môn học, banner trạng thái...
-   Emoji trang trí trong nội dung văn bản (card, callout) được
-   giữ nguyên — đó là phong cách viết, không phải icon hệ thống.
-   ============================================================ */
-function svgIcon(inner){
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-}
-const ICONS = {
+
+/* ===== ICONS ===== */
+function svgIcon(inner){return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;}
+const ICONS={
   chart:    svgIcon('<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'),
   sun:      svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'),
   building: svgIcon('<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/>'),
@@ -1350,444 +309,373 @@ const ICONS = {
   flame:    svgIcon('<path d="M12 2c2 3-2 4-2 7a3 3 0 0 0 6 0c2 2 2 5 0 8a7 7 0 0 1-12 0c-2-3-1-6 1-8 0 2 1 3 2 3 0-3 1-6 5-10z"/>'),
   calendar: svgIcon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'),
   repeat:   svgIcon('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'),
-  save:     svgIcon('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'),
-  check:    svgIcon('<path d="M20 6 9 17l-5-5"/>'),
+  mirror:   svgIcon('<path d="M12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9-9-4.03-9-9 4.03-9 9-9z"/><path d="M12 8v8M9 11l3-3 3 3M9 16h6"/>'),
 };
 
-/* ============================================================
-   MODULE: SCHEDULE DATA
-   ============================================================ */
-const TAGS = {
-  hoa:   {icon:"flask",    name:"Hóa",        c:"--hoa",    cs:"--hoa-soft"},
-  toan:  {icon:"ruler",    name:"Toán",       c:"--toan",   cs:"--toan-soft"},
-  anh:   {icon:"globe",    name:"T.Anh",      c:"--anh",    cs:"--anh-soft"},
-  de:    {icon:"file",     name:"Làm đề",     c:"--de",     cs:"--de-soft"},
-  van:   {icon:"book",     name:"Văn",        c:"--van",    cs:"--van-soft"},
-  sport: {icon:"activity", name:"Thể thao",   c:"--sport",  cs:"--sport-soft"},
-  school:{icon:"building", name:"Trường học", c:"--school", cs:"--school-soft"},
-  rest:  {icon:"leaf",     name:"Nghỉ/Tự do", c:"--rest",   cs:"--rest-soft"},
-  sleep: {icon:"moon",     name:"Ngủ",        c:"--sleep",  cs:"--sleep-soft"},
-  meal:  {icon:"bowl",     name:"Ăn uống",    c:"--meal",   cs:"--meal-soft"},
-  prep:  {icon:"backpack", name:"Chuẩn bị",   c:"--prep",   cs:"--prep-soft"},
+/* ===== TAGS & PERIODS ===== */
+const TAGS={
+  hoa:{icon:"flask",name:"Hóa",c:"--hoa",cs:"--hoa-soft"},
+  toan:{icon:"ruler",name:"Toán",c:"--toan",cs:"--toan-soft"},
+  anh:{icon:"globe",name:"T.Anh",c:"--anh",cs:"--anh-soft"},
+  de:{icon:"file",name:"Làm đề",c:"--de",cs:"--de-soft"},
+  van:{icon:"book",name:"Văn",c:"--van",cs:"--van-soft"},
+  sport:{icon:"activity",name:"Thể thao",c:"--sport",cs:"--sport-soft"},
+  school:{icon:"building",name:"Trường học",c:"--school",cs:"--school-soft"},
+  rest:{icon:"leaf",name:"Nghỉ/Tự do",c:"--rest",cs:"--rest-soft"},
+  sleep:{icon:"moon",name:"Ngủ",c:"--sleep",cs:"--sleep-soft"},
+  meal:{icon:"bowl",name:"Ăn uống",c:"--meal",cs:"--meal-soft"},
+  prep:{icon:"backpack",name:"Chuẩn bị",c:"--prep",cs:"--prep-soft"},
 };
-const PERIOD_LABEL = {sang:"🌅 Buổi sáng", chieu:"🌤️ Buổi chiều", toi:"🌙 Buổi tối"};
+const PERIOD_LABEL={sang:"🌅 Buổi sáng",chieu:"🌤️ Buổi chiều",toi:"🌙 Buổi tối"};
 
-// SUMMER schedules (giữ nguyên data từ bản gốc)
-const sumA = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân, uống 1 cốc nước lớn", p:"sang"},
-  {t:"05:45–06:15", tag:"sport", n:"Calisthenics 30p (T7 đổi thành đi bộ/giãn cơ nhẹ)", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng đầy đủ — không học khi đói", p:"sang"},
-  {t:"06:45–07:00", tag:"rest", n:"Khởi động trí não — xem nhanh 1 trang ghi chú Hóa hôm trước", p:"sang"},
-  {t:"07:00–08:30", tag:"hoa", n:"Học sâu kiến thức mới — đầu óc tỉnh táo nhất trong ngày", p:"sang"},
-  {t:"08:30–08:45", tag:"rest", n:"Nghỉ ngắn — đi lại, uống nước, không cầm điện thoại", p:"sang"},
-  {t:"08:45–10:15", tag:"toan", n:"Học sâu / chữa dạng bài khó", p:"sang"},
-  {t:"10:15–10:30", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"10:30–11:30", tag:"de", n:"Luyện đề tổng hợp Hóa + Toán — áp dụng ngay kiến thức vừa học", p:"sang"},
-  {t:"11:30–12:30", tag:"meal", n:"Ăn trưa cùng gia đình", p:"chieu"},
-  {t:"12:30–13:30", tag:"rest", n:"Nghỉ trưa — chợp mắt hoặc thư giãn để nạp lại năng lượng", p:"chieu"},
-  {t:"13:30–14:30", tag:"van", n:"Đọc — viết — cảm thụ văn học", p:"chieu"},
-  {t:"14:30–14:45", tag:"rest", n:"Nghỉ ngắn", p:"chieu"},
-  {t:"14:45–15:45", tag:"hoa", n:"Quay lại ôn phần Hóa/Toán còn yếu trong tuần", p:"chieu"},
-  {t:"15:45–16:45", tag:"rest", n:"Thời gian tự do — chơi, nghe nhạc, KHÔNG học (bắt buộc)", p:"chieu"},
-  {t:"16:45–17:00", tag:"prep", n:"Phụ giúp gia đình chuẩn bị bữa tối", p:"chieu"},
-  {t:"17:00–18:00", tag:"meal", n:"Ăn tối + sinh hoạt gia đình", p:"toi"},
-  {t:"18:00–19:00", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — nộp bài cô Trang Anh", p:"toi"},
-  {t:"19:00–20:00", tag:"rest", n:"Tự do / thư giãn — đọc sách, nói chuyện gia đình", p:"toi"},
-  {t:"20:00–20:45", tag:"rest", n:"Tổng kết ngày — 3 điều làm tốt + việc cần làm ngày mai", p:"toi"},
-  {t:"20:45–21:30", tag:"prep", n:"Tắm rửa, chuẩn bị đồ dùng cho ngày mai", p:"toi"},
-  {t:"21:30–22:00", tag:"rest", n:"Đọc nhẹ / nghe nhạc nhẹ — KHÔNG dùng điện thoại", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+/* ===== SCHEDULES (abbreviated for size — keeping all data) ===== */
+const sumA=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân, uống 1 cốc nước lớn",p:"sang"},
+  {t:"05:45–06:15",tag:"sport",n:"Calisthenics 30p (T7 đổi thành đi bộ/giãn cơ nhẹ)",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng đầy đủ — không học khi đói",p:"sang"},
+  {t:"06:45–07:00",tag:"rest",n:"Khởi động trí não — xem nhanh 1 trang ghi chú Hóa hôm trước",p:"sang"},
+  {t:"07:00–08:30",tag:"hoa",n:"Học sâu kiến thức mới — đầu óc tỉnh táo nhất trong ngày",p:"sang"},
+  {t:"08:30–08:45",tag:"rest",n:"Nghỉ ngắn — đi lại, uống nước, không cầm điện thoại",p:"sang"},
+  {t:"08:45–10:15",tag:"toan",n:"Học sâu / chữa dạng bài khó",p:"sang"},
+  {t:"10:15–10:30",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"10:30–11:30",tag:"de",n:"Luyện đề tổng hợp Hóa + Toán — áp dụng ngay kiến thức vừa học",p:"sang"},
+  {t:"11:30–12:30",tag:"meal",n:"Ăn trưa cùng gia đình",p:"chieu"},
+  {t:"12:30–13:30",tag:"rest",n:"Nghỉ trưa — chợp mắt hoặc thư giãn để nạp lại năng lượng",p:"chieu"},
+  {t:"13:30–14:30",tag:"van",n:"Đọc — viết — cảm thụ văn học",p:"chieu"},
+  {t:"14:30–14:45",tag:"rest",n:"Nghỉ ngắn",p:"chieu"},
+  {t:"14:45–15:45",tag:"hoa",n:"Quay lại ôn phần Hóa/Toán còn yếu trong tuần",p:"chieu"},
+  {t:"15:45–16:45",tag:"rest",n:"Thời gian tự do — chơi, nghe nhạc, KHÔNG học (bắt buộc)",p:"chieu"},
+  {t:"16:45–17:00",tag:"prep",n:"Phụ giúp gia đình chuẩn bị bữa tối",p:"chieu"},
+  {t:"17:00–18:00",tag:"meal",n:"Ăn tối + sinh hoạt gia đình",p:"toi"},
+  {t:"18:00–19:00",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — nộp bài cô Trang Anh",p:"toi"},
+  {t:"19:00–20:00",tag:"rest",n:"Tự do / thư giãn — đọc sách, nói chuyện gia đình",p:"toi"},
+  {t:"20:00–20:45",tag:"rest",n:"Tổng kết ngày — 3 điều làm tốt + việc cần làm ngày mai",p:"toi"},
+  {t:"20:45–21:30",tag:"prep",n:"Tắm rửa, chuẩn bị đồ dùng cho ngày mai",p:"toi"},
+  {t:"21:30–22:00",tag:"rest",n:"Đọc nhẹ / nghe nhạc nhẹ — KHÔNG dùng điện thoại",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const sumB = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân", p:"sang"},
-  {t:"05:45–06:15", tag:"rest", n:"Thư giãn nhẹ / đọc lại bài cũ", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng", p:"sang"},
-  {t:"06:45–08:15", tag:"hoa", n:"Học sâu Hóa — môn ưu tiên số 1, làm trước trong ngày", p:"sang"},
-  {t:"08:15–08:30", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"08:30–09:30", tag:"de", n:"Luyện đề tổng hợp Hóa/Toán", p:"sang"},
-  {t:"09:30–09:45", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"09:45–10:30", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay bận", p:"sang"},
-  {t:"10:30–11:30", tag:"van", n:"Đọc — viết — cảm thụ văn học", p:"sang"},
-  {t:"11:30–12:30", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:30–13:30", tag:"rest", n:"Nghỉ trưa", p:"chieu"},
-  {t:"13:30–14:30", tag:"toan", n:"Xem lại bài cũ + chuẩn bị câu hỏi cho buổi học thêm tối nay", p:"chieu"},
-  {t:"14:30–16:30", tag:"rest", n:"Tự do / nghỉ ngơi dài hơn — tích năng lượng trước buổi học tối", p:"chieu"},
-  {t:"16:30–17:00", tag:"prep", n:"Chuẩn bị đồ dùng đi học thêm", p:"chieu"},
-  {t:"17:00–18:00", tag:"meal", n:"Ăn tối sớm", p:"toi"},
-  {t:"18:00–19:00", tag:"rest", n:"Nghỉ ngơi, thư giãn trước khi đi học", p:"toi"},
-  {t:"19:00–19:30", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"19:30–21:00", tag:"toan", n:"Học thêm TOÁN tại lớp (1h30)", p:"toi"},
-  {t:"21:00–21:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"21:15–21:30", tag:"rest", n:"Tắm rửa, ăn nhẹ nếu cần", p:"toi"},
-  {t:"21:30–22:00", tag:"rest", n:"Thư giãn nhẹ — KHÔNG học thêm gì nữa, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const sumB=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân",p:"sang"},
+  {t:"05:45–06:15",tag:"rest",n:"Thư giãn nhẹ / đọc lại bài cũ",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng",p:"sang"},
+  {t:"06:45–08:15",tag:"hoa",n:"Học sâu Hóa — môn ưu tiên số 1, làm trước trong ngày",p:"sang"},
+  {t:"08:15–08:30",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"08:30–09:30",tag:"de",n:"Luyện đề tổng hợp Hóa/Toán",p:"sang"},
+  {t:"09:30–09:45",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"09:45–10:30",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay bận",p:"sang"},
+  {t:"10:30–11:30",tag:"van",n:"Đọc — viết — cảm thụ văn học",p:"sang"},
+  {t:"11:30–12:30",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:30–13:30",tag:"rest",n:"Nghỉ trưa",p:"chieu"},
+  {t:"13:30–14:30",tag:"toan",n:"Xem lại bài cũ + chuẩn bị câu hỏi cho buổi học thêm tối nay",p:"chieu"},
+  {t:"14:30–16:30",tag:"rest",n:"Tự do / nghỉ ngơi dài hơn — tích năng lượng trước buổi học tối",p:"chieu"},
+  {t:"16:30–17:00",tag:"prep",n:"Chuẩn bị đồ dùng đi học thêm",p:"chieu"},
+  {t:"17:00–18:00",tag:"meal",n:"Ăn tối sớm",p:"toi"},
+  {t:"18:00–19:00",tag:"rest",n:"Nghỉ ngơi, thư giãn trước khi đi học",p:"toi"},
+  {t:"19:00–19:30",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"19:30–21:00",tag:"toan",n:"Học thêm TOÁN tại lớp (1h30)",p:"toi"},
+  {t:"21:00–21:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"21:15–21:30",tag:"rest",n:"Tắm rửa, ăn nhẹ nếu cần",p:"toi"},
+  {t:"21:30–22:00",tag:"rest",n:"Thư giãn nhẹ — KHÔNG học thêm gì nữa, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const sumC = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân", p:"sang"},
-  {t:"05:45–06:15", tag:"rest", n:"Thư giãn nhẹ / đọc lại bài cũ", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng", p:"sang"},
-  {t:"06:45–08:15", tag:"de", n:"Luyện đề — áp dụng kiến thức, tối nay sẽ được củng cố thêm", p:"sang"},
-  {t:"08:15–08:30", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"08:30–09:30", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay học rất dài", p:"sang"},
-  {t:"09:30–09:45", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"09:45–10:45", tag:"van", n:"Đọc — viết — cảm thụ văn học", p:"sang"},
-  {t:"10:45–11:00", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"11:00–12:00", tag:"hoa", n:"Ôn lại + xem trước nội dung buổi học thêm tối nay", p:"sang"},
-  {t:"12:00–13:00", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"13:00–14:00", tag:"rest", n:"Nghỉ trưa", p:"chieu"},
-  {t:"14:00–15:00", tag:"toan", n:"Ôn lại + xem trước nội dung buổi học thêm tối nay", p:"chieu"},
-  {t:"15:00–16:00", tag:"rest", n:"Tự do / nghỉ ngơi — quan trọng trước buổi học 4 tiếng liền", p:"chieu"},
-  {t:"16:00–16:30", tag:"meal", n:"Ăn nhẹ no bụng trước khi đi (tối nay học liên tục 4 tiếng)", p:"chieu"},
-  {t:"16:30–16:45", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"16:45–17:00", tag:"prep", n:"Ổn định chỗ học", p:"toi"},
-  {t:"17:00–21:00", tag:"hoa", n:"Học thêm HÓA + TOÁN tại lớp (4 tiếng liên tục)", p:"toi"},
-  {t:"21:00–21:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"21:15–21:45", tag:"meal", n:"Ăn nhẹ + tắm rửa — nạp lại năng lượng sau buổi học dài", p:"toi"},
-  {t:"21:45–22:00", tag:"rest", n:"Thư giãn nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const sumC=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân",p:"sang"},
+  {t:"05:45–06:15",tag:"rest",n:"Thư giãn nhẹ / đọc lại bài cũ",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng",p:"sang"},
+  {t:"06:45–08:15",tag:"de",n:"Luyện đề — áp dụng kiến thức, tối nay sẽ được củng cố thêm",p:"sang"},
+  {t:"08:15–08:30",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"08:30–09:30",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay học rất dài",p:"sang"},
+  {t:"09:30–09:45",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"09:45–10:45",tag:"van",n:"Đọc — viết — cảm thụ văn học",p:"sang"},
+  {t:"10:45–11:00",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"11:00–12:00",tag:"hoa",n:"Ôn lại + xem trước nội dung buổi học thêm tối nay",p:"sang"},
+  {t:"12:00–13:00",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"13:00–14:00",tag:"rest",n:"Nghỉ trưa",p:"chieu"},
+  {t:"14:00–15:00",tag:"toan",n:"Ôn lại + xem trước nội dung buổi học thêm tối nay",p:"chieu"},
+  {t:"15:00–16:00",tag:"rest",n:"Tự do / nghỉ ngơi — quan trọng trước buổi học 4 tiếng liền",p:"chieu"},
+  {t:"16:00–16:30",tag:"meal",n:"Ăn nhẹ no bụng trước khi đi (tối nay học liên tục 4 tiếng)",p:"chieu"},
+  {t:"16:30–16:45",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"16:45–17:00",tag:"prep",n:"Ổn định chỗ học",p:"toi"},
+  {t:"17:00–21:00",tag:"hoa",n:"Học thêm HÓA + TOÁN tại lớp (4 tiếng liên tục)",p:"toi"},
+  {t:"21:00–21:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"21:15–21:45",tag:"meal",n:"Ăn nhẹ + tắm rửa — nạp lại năng lượng sau buổi học dài",p:"toi"},
+  {t:"21:45–22:00",tag:"rest",n:"Thư giãn nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const sumD = [
-  {t:"05:30–06:00", tag:"rest", n:"Thức dậy thong thả, vệ sinh cá nhân", p:"sang"},
-  {t:"06:00–06:30", tag:"meal", n:"Ăn sáng thong thả", p:"sang"},
-  {t:"06:30–07:30", tag:"de", n:"Tổng ôn cả tuần — xem lại ghi chú Hóa+Toán, đánh dấu phần còn yếu", p:"sang"},
-  {t:"07:30–07:45", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"07:45–08:45", tag:"van", n:"Đọc — viết — cảm thụ văn học", p:"sang"},
-  {t:"08:45–09:00", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"09:00–10:00", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm, không để dồn", p:"sang"},
-  {t:"10:00–11:00", tag:"rest", n:"Thời gian tự do / sở thích cá nhân", p:"sang"},
-  {t:"11:00–12:00", tag:"rest", n:"Hoạt động ngoài trời / đi dạo cùng gia đình", p:"chieu"},
-  {t:"12:00–13:00", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"13:00–14:30", tag:"rest", n:"Nghỉ trưa dài hơn — ngày phục hồi", p:"chieu"},
-  {t:"14:30–15:30", tag:"toan", n:"Luyện đề nhẹ", p:"chieu"},
-  {t:"15:30–16:00", tag:"prep", n:"Ăn nhẹ, chuẩn bị đồ trước khi đi học thêm", p:"chieu"},
-  {t:"16:00–16:45", tag:"rest", n:"Thư giãn, chuẩn bị tinh thần cho buổi Hóa", p:"chieu"},
-  {t:"16:45–17:00", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"17:00–19:00", tag:"hoa", n:"Học thêm HÓA tại lớp", p:"toi"},
-  {t:"19:00–19:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"19:15–20:00", tag:"meal", n:"Ăn tối", p:"toi"},
-  {t:"20:00–21:00", tag:"rest", n:"Thời gian gia đình / thư giãn", p:"toi"},
-  {t:"21:00–21:45", tag:"prep", n:"Chuẩn bị sách vở, lịch học cho tuần mới — nghi thức cuối tuần", p:"toi"},
-  {t:"21:45–22:00", tag:"rest", n:"Đọc nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const sumD=[
+  {t:"05:30–06:00",tag:"rest",n:"Thức dậy thong thả, vệ sinh cá nhân",p:"sang"},
+  {t:"06:00–06:30",tag:"meal",n:"Ăn sáng thong thả",p:"sang"},
+  {t:"06:30–07:30",tag:"de",n:"Tổng ôn cả tuần — xem lại ghi chú Hóa+Toán, đánh dấu phần còn yếu",p:"sang"},
+  {t:"07:30–07:45",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"07:45–08:45",tag:"van",n:"Đọc — viết — cảm thụ văn học",p:"sang"},
+  {t:"08:45–09:00",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"09:00–10:00",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm, không để dồn",p:"sang"},
+  {t:"10:00–11:00",tag:"rest",n:"Thời gian tự do / sở thích cá nhân",p:"sang"},
+  {t:"11:00–12:00",tag:"rest",n:"Hoạt động ngoài trời / đi dạo cùng gia đình",p:"chieu"},
+  {t:"12:00–13:00",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"13:00–14:30",tag:"rest",n:"Nghỉ trưa dài hơn — ngày phục hồi",p:"chieu"},
+  {t:"14:30–15:30",tag:"toan",n:"Luyện đề nhẹ",p:"chieu"},
+  {t:"15:30–16:00",tag:"prep",n:"Ăn nhẹ, chuẩn bị đồ trước khi đi học thêm",p:"chieu"},
+  {t:"16:00–16:45",tag:"rest",n:"Thư giãn, chuẩn bị tinh thần cho buổi Hóa",p:"chieu"},
+  {t:"16:45–17:00",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"17:00–19:00",tag:"hoa",n:"Học thêm HÓA tại lớp",p:"toi"},
+  {t:"19:00–19:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"19:15–20:00",tag:"meal",n:"Ăn tối",p:"toi"},
+  {t:"20:00–21:00",tag:"rest",n:"Thời gian gia đình / thư giãn",p:"toi"},
+  {t:"21:00–21:45",tag:"prep",n:"Chuẩn bị sách vở, lịch học cho tuần mới — nghi thức cuối tuần",p:"toi"},
+  {t:"21:45–22:00",tag:"rest",n:"Đọc nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-
-// SCHOOL YEAR schedules
-const syNormal = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân", p:"sang"},
-  {t:"05:45–06:15", tag:"sport", n:"Calisthenics 30p (T2/T4/T6)", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng + chuẩn bị đồ đi học", p:"sang"},
-  {t:"06:45–07:00", tag:"prep", n:"Di chuyển đến trường", p:"sang"},
-  {t:"07:00–11:30", tag:"school", n:"Học chính khóa tại trường (4h30)", p:"sang"},
-  {t:"11:30–11:45", tag:"prep", n:"Di chuyển về nhà", p:"chieu"},
-  {t:"11:45–12:30", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:30–13:30", tag:"rest", n:"Nghỉ trưa — sau buổi sáng dài cần nghỉ đủ", p:"chieu"},
-  {t:"13:30–15:00", tag:"hoa", n:"Học sâu Hóa", p:"chieu"},
-  {t:"15:00–15:15", tag:"rest", n:"Nghỉ ngắn", p:"chieu"},
-  {t:"15:15–16:15", tag:"toan", n:"Học sâu / chữa bài Toán", p:"chieu"},
-  {t:"16:15–16:30", tag:"rest", n:"Nghỉ ngắn", p:"chieu"},
-  {t:"16:30–17:15", tag:"de", n:"Luyện đề", p:"chieu"},
-  {t:"17:15–18:00", tag:"meal", n:"Ăn tối + sinh hoạt gia đình", p:"toi"},
-  {t:"18:00–18:45", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu", p:"toi"},
-  {t:"18:45–19:30", tag:"van", n:"Văn (có thể đổi thành luyện đề thêm nếu cần)", p:"toi"},
-  {t:"19:30–20:15", tag:"rest", n:"Tự do / giải trí", p:"toi"},
-  {t:"20:15–21:00", tag:"rest", n:"Ôn nhẹ + chuẩn bị ngày mai", p:"toi"},
-  {t:"21:00–21:30", tag:"prep", n:"Tắm rửa, thư giãn", p:"toi"},
-  {t:"21:30–22:00", tag:"rest", n:"Đọc nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const syNormal=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân",p:"sang"},
+  {t:"05:45–06:15",tag:"sport",n:"Calisthenics 30p (T2/T4/T6)",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng + chuẩn bị đồ đi học",p:"sang"},
+  {t:"06:45–07:00",tag:"prep",n:"Di chuyển đến trường",p:"sang"},
+  {t:"07:00–11:30",tag:"school",n:"Học chính khóa tại trường (4h30)",p:"sang"},
+  {t:"11:30–11:45",tag:"prep",n:"Di chuyển về nhà",p:"chieu"},
+  {t:"11:45–12:30",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:30–13:30",tag:"rest",n:"Nghỉ trưa — sau buổi sáng dài cần nghỉ đủ",p:"chieu"},
+  {t:"13:30–15:00",tag:"hoa",n:"Học sâu Hóa",p:"chieu"},
+  {t:"15:00–15:15",tag:"rest",n:"Nghỉ ngắn",p:"chieu"},
+  {t:"15:15–16:15",tag:"toan",n:"Học sâu / chữa bài Toán",p:"chieu"},
+  {t:"16:15–16:30",tag:"rest",n:"Nghỉ ngắn",p:"chieu"},
+  {t:"16:30–17:15",tag:"de",n:"Luyện đề",p:"chieu"},
+  {t:"17:15–18:00",tag:"meal",n:"Ăn tối + sinh hoạt gia đình",p:"toi"},
+  {t:"18:00–18:45",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu",p:"toi"},
+  {t:"18:45–19:30",tag:"van",n:"Văn (có thể đổi thành luyện đề thêm nếu cần)",p:"toi"},
+  {t:"19:30–20:15",tag:"rest",n:"Tự do / giải trí",p:"toi"},
+  {t:"20:15–21:00",tag:"rest",n:"Ôn nhẹ + chuẩn bị ngày mai",p:"toi"},
+  {t:"21:00–21:30",tag:"prep",n:"Tắm rửa, thư giãn",p:"toi"},
+  {t:"21:30–22:00",tag:"rest",n:"Đọc nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const syT3 = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân", p:"sang"},
-  {t:"05:45–06:15", tag:"rest", n:"Thư giãn nhẹ / đọc lại bài cũ (không tập thể thao ngày này)", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng + chuẩn bị đồ đi học", p:"sang"},
-  {t:"06:45–07:00", tag:"prep", n:"Di chuyển đến trường", p:"sang"},
-  {t:"07:00–11:30", tag:"school", n:"Học chính khóa tại trường (4h30)", p:"sang"},
-  {t:"11:30–11:45", tag:"prep", n:"Di chuyển về nhà", p:"chieu"},
-  {t:"11:45–12:30", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:30–13:15", tag:"rest", n:"Nghỉ trưa (rút ngắn hơn ngày thường để có thêm giờ học)", p:"chieu"},
-  {t:"13:15–14:15", tag:"hoa", n:"Hóa — ưu tiên số 1, làm trước trong ngày bận", p:"chieu"},
-  {t:"14:15–14:30", tag:"rest", n:"Nghỉ ngắn", p:"chieu"},
-  {t:"14:30–15:15", tag:"de", n:"Luyện đề", p:"chieu"},
-  {t:"15:15–16:00", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối bận", p:"chieu"},
-  {t:"16:00–16:45", tag:"rest", n:"Tự do / nghỉ ngơi trước buổi học thêm tối", p:"chieu"},
-  {t:"16:45–17:15", tag:"meal", n:"Ăn tối sớm", p:"toi"},
-  {t:"17:15–19:00", tag:"rest", n:"Thư giãn, chuẩn bị đi học thêm", p:"toi"},
-  {t:"19:00–19:30", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"19:30–21:00", tag:"toan", n:"Học thêm TOÁN tại lớp (1h30)", p:"toi"},
-  {t:"21:00–21:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"21:15–21:45", tag:"rest", n:"Tắm rửa, ăn nhẹ nếu cần", p:"toi"},
-  {t:"21:45–22:00", tag:"rest", n:"Thư giãn nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const syT3=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân",p:"sang"},
+  {t:"05:45–06:15",tag:"rest",n:"Thư giãn nhẹ / đọc lại bài cũ",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng + chuẩn bị đồ đi học",p:"sang"},
+  {t:"06:45–07:00",tag:"prep",n:"Di chuyển đến trường",p:"sang"},
+  {t:"07:00–11:30",tag:"school",n:"Học chính khóa tại trường (4h30)",p:"sang"},
+  {t:"11:30–11:45",tag:"prep",n:"Di chuyển về nhà",p:"chieu"},
+  {t:"11:45–12:30",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:30–13:15",tag:"rest",n:"Nghỉ trưa (rút ngắn hơn ngày thường)",p:"chieu"},
+  {t:"13:15–14:15",tag:"hoa",n:"Hóa — ưu tiên số 1, làm trước trong ngày bận",p:"chieu"},
+  {t:"14:15–14:30",tag:"rest",n:"Nghỉ ngắn",p:"chieu"},
+  {t:"14:30–15:15",tag:"de",n:"Luyện đề",p:"chieu"},
+  {t:"15:15–16:00",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối bận",p:"chieu"},
+  {t:"16:00–16:45",tag:"rest",n:"Tự do / nghỉ ngơi trước buổi học thêm tối",p:"chieu"},
+  {t:"16:45–17:15",tag:"meal",n:"Ăn tối sớm",p:"toi"},
+  {t:"17:15–19:00",tag:"rest",n:"Thư giãn, chuẩn bị đi học thêm",p:"toi"},
+  {t:"19:00–19:30",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"19:30–21:00",tag:"toan",n:"Học thêm TOÁN tại lớp (1h30)",p:"toi"},
+  {t:"21:00–21:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"21:15–21:45",tag:"rest",n:"Tắm rửa, ăn nhẹ nếu cần",p:"toi"},
+  {t:"21:45–22:00",tag:"rest",n:"Thư giãn nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const syT5 = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy, vệ sinh cá nhân", p:"sang"},
-  {t:"05:45–06:15", tag:"rest", n:"Thư giãn nhẹ / đọc lại bài cũ (không tập thể thao ngày này)", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng + chuẩn bị đồ đi học", p:"sang"},
-  {t:"06:45–07:00", tag:"prep", n:"Di chuyển đến trường", p:"sang"},
-  {t:"07:00–11:30", tag:"school", n:"Học chính khóa tại trường (4h30)", p:"sang"},
-  {t:"11:30–11:45", tag:"prep", n:"Di chuyển về nhà", p:"chieu"},
-  {t:"11:45–12:30", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:30–13:00", tag:"rest", n:"Nghỉ trưa (rút ngắn hơn vì tối nay học liên tục 4 tiếng)", p:"chieu"},
-  {t:"13:00–13:45", tag:"de", n:"Luyện đề", p:"chieu"},
-  {t:"13:45–14:30", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay học rất dài", p:"chieu"},
-  {t:"14:30–15:15", tag:"hoa", n:"Ôn lại + xem trước nội dung buổi học thêm tối nay", p:"chieu"},
-  {t:"15:15–16:00", tag:"rest", n:"Tự do / nghỉ ngơi — quan trọng trước buổi học 4 tiếng liền", p:"chieu"},
-  {t:"16:00–16:30", tag:"meal", n:"Ăn nhẹ no bụng trước khi đi (tối nay học liên tục 4 tiếng)", p:"chieu"},
-  {t:"16:30–16:45", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"16:45–17:00", tag:"prep", n:"Ổn định chỗ học", p:"toi"},
-  {t:"17:00–21:00", tag:"hoa", n:"Học thêm HÓA + TOÁN tại lớp (4 tiếng liên tục)", p:"toi"},
-  {t:"21:00–21:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"21:15–21:45", tag:"meal", n:"Ăn nhẹ + tắm rửa — nạp lại năng lượng sau buổi học dài", p:"toi"},
-  {t:"21:45–22:00", tag:"rest", n:"Thư giãn nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const syT5=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy, vệ sinh cá nhân",p:"sang"},
+  {t:"05:45–06:15",tag:"rest",n:"Thư giãn nhẹ / đọc lại bài cũ",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng + chuẩn bị đồ đi học",p:"sang"},
+  {t:"06:45–07:00",tag:"prep",n:"Di chuyển đến trường",p:"sang"},
+  {t:"07:00–11:30",tag:"school",n:"Học chính khóa tại trường (4h30)",p:"sang"},
+  {t:"11:30–11:45",tag:"prep",n:"Di chuyển về nhà",p:"chieu"},
+  {t:"11:45–12:30",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:30–13:00",tag:"rest",n:"Nghỉ trưa (rút ngắn vì tối nay học liên tục 4 tiếng)",p:"chieu"},
+  {t:"13:00–13:45",tag:"de",n:"Luyện đề",p:"chieu"},
+  {t:"13:45–14:30",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu — làm sớm vì tối nay học rất dài",p:"chieu"},
+  {t:"14:30–15:15",tag:"hoa",n:"Ôn lại + xem trước nội dung buổi học thêm tối nay",p:"chieu"},
+  {t:"15:15–16:00",tag:"rest",n:"Tự do / nghỉ ngơi — quan trọng trước buổi học 4 tiếng liền",p:"chieu"},
+  {t:"16:00–16:30",tag:"meal",n:"Ăn nhẹ no bụng trước khi đi (tối nay học liên tục 4 tiếng)",p:"chieu"},
+  {t:"16:30–16:45",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"16:45–17:00",tag:"prep",n:"Ổn định chỗ học",p:"toi"},
+  {t:"17:00–21:00",tag:"hoa",n:"Học thêm HÓA + TOÁN tại lớp (4 tiếng liên tục)",p:"toi"},
+  {t:"21:00–21:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"21:15–21:45",tag:"meal",n:"Ăn nhẹ + tắm rửa — nạp lại năng lượng sau buổi học dài",p:"toi"},
+  {t:"21:45–22:00",tag:"rest",n:"Thư giãn nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-const sySun = [
-  {t:"05:30–06:00", tag:"rest", n:"Thức dậy thong thả", p:"sang"},
-  {t:"06:00–06:30", tag:"meal", n:"Ăn sáng thong thả", p:"sang"},
-  {t:"06:30–08:00", tag:"hoa", n:"Học sâu Hóa — ngày duy nhất trong tuần có khối thời gian dài buổi sáng", p:"sang"},
-  {t:"08:00–08:15", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"08:15–09:45", tag:"toan", n:"Học sâu Toán", p:"sang"},
-  {t:"09:45–10:00", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"10:00–11:00", tag:"de", n:"Luyện đề tổng hợp cả tuần", p:"sang"},
-  {t:"11:00–12:00", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:00–13:00", tag:"rest", n:"Nghỉ trưa", p:"chieu"},
-  {t:"13:00–13:45", tag:"anh", n:"Ngữ pháp + Từ vựng/Đọc hiểu", p:"chieu"},
-  {t:"13:45–14:30", tag:"van", n:"Văn", p:"chieu"},
-  {t:"14:30–15:30", tag:"rest", n:"Tự do / sở thích cá nhân — ngày của riêng em", p:"chieu"},
-  {t:"15:30–16:00", tag:"prep", n:"Ăn nhẹ, chuẩn bị đi học thêm", p:"chieu"},
-  {t:"16:00–16:45", tag:"prep", n:"Di chuyển đến lớp học thêm", p:"toi"},
-  {t:"16:45–17:00", tag:"prep", n:"Ổn định chỗ học", p:"toi"},
-  {t:"17:00–19:00", tag:"hoa", n:"Học thêm HÓA tại lớp", p:"toi"},
-  {t:"19:00–19:15", tag:"prep", n:"Di chuyển về nhà", p:"toi"},
-  {t:"19:15–20:00", tag:"meal", n:"Ăn tối", p:"toi"},
-  {t:"20:00–21:00", tag:"rest", n:"Thời gian gia đình", p:"toi"},
-  {t:"21:00–21:45", tag:"prep", n:"Chuẩn bị sách vở, lịch học cho tuần mới", p:"toi"},
-  {t:"21:45–22:00", tag:"rest", n:"Đọc nhẹ, chuẩn bị ngủ", p:"toi"},
-  {t:"22:00", tag:"sleep", n:"Đi ngủ", p:"toi"},
+const sySun=[
+  {t:"05:30–06:00",tag:"rest",n:"Thức dậy thong thả",p:"sang"},
+  {t:"06:00–06:30",tag:"meal",n:"Ăn sáng thong thả",p:"sang"},
+  {t:"06:30–08:00",tag:"hoa",n:"Học sâu Hóa — ngày duy nhất có khối thời gian dài buổi sáng",p:"sang"},
+  {t:"08:00–08:15",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"08:15–09:45",tag:"toan",n:"Học sâu Toán",p:"sang"},
+  {t:"09:45–10:00",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"10:00–11:00",tag:"de",n:"Luyện đề tổng hợp cả tuần",p:"sang"},
+  {t:"11:00–12:00",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:00–13:00",tag:"rest",n:"Nghỉ trưa",p:"chieu"},
+  {t:"13:00–13:45",tag:"anh",n:"Ngữ pháp + Từ vựng/Đọc hiểu",p:"chieu"},
+  {t:"13:45–14:30",tag:"van",n:"Văn",p:"chieu"},
+  {t:"14:30–15:30",tag:"rest",n:"Tự do / sở thích cá nhân — ngày của riêng em",p:"chieu"},
+  {t:"15:30–16:00",tag:"prep",n:"Ăn nhẹ, chuẩn bị đi học thêm",p:"chieu"},
+  {t:"16:00–16:45",tag:"prep",n:"Di chuyển đến lớp học thêm",p:"toi"},
+  {t:"16:45–17:00",tag:"prep",n:"Ổn định chỗ học",p:"toi"},
+  {t:"17:00–19:00",tag:"hoa",n:"Học thêm HÓA tại lớp",p:"toi"},
+  {t:"19:00–19:15",tag:"prep",n:"Di chuyển về nhà",p:"toi"},
+  {t:"19:15–20:00",tag:"meal",n:"Ăn tối",p:"toi"},
+  {t:"20:00–21:00",tag:"rest",n:"Thời gian gia đình",p:"toi"},
+  {t:"21:00–21:45",tag:"prep",n:"Chuẩn bị sách vở, lịch học cho tuần mới",p:"toi"},
+  {t:"21:45–22:00",tag:"rest",n:"Đọc nhẹ, chuẩn bị ngủ",p:"toi"},
+  {t:"22:00",tag:"sleep",n:"Đi ngủ",p:"toi"},
 ];
-
-// CRAM
-const cram = [
-  {t:"05:30–05:45", tag:"rest", n:"Thức dậy — giữ ĐÚNG giờ như mọi ngày", p:"sang"},
-  {t:"05:45–06:15", tag:"sport", n:"Vận động nhẹ 30p — giảm lo âu thi cử", p:"sang"},
-  {t:"06:15–06:45", tag:"meal", n:"Ăn sáng đầy đủ", p:"sang"},
-  {t:"06:45–08:15", tag:"de", n:"Làm 1 đề thi thử — bấm giờ như thi thật", p:"sang"},
-  {t:"08:15–08:45", tag:"de", n:"Chấm bài + khoanh vùng lỗi sai", p:"sang"},
-  {t:"08:45–09:00", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"09:00–10:00", tag:"hoa", n:"Ôn trọng điểm — CHỈ phần vừa sai", p:"sang"},
-  {t:"10:00–10:15", tag:"rest", n:"Nghỉ ngắn", p:"sang"},
-  {t:"10:15–11:15", tag:"toan", n:"Ôn trọng điểm — CHỈ phần vừa sai", p:"sang"},
-  {t:"11:15–12:15", tag:"meal", n:"Ăn trưa", p:"chieu"},
-  {t:"12:15–13:15", tag:"rest", n:"Nghỉ trưa đủ", p:"chieu"},
-  {t:"13:15–14:15", tag:"de", n:"Luyện 1 dạng đề khác", p:"chieu"},
-  {t:"14:15–14:30", tag:"de", n:"Chấm nhanh, ghi chú lỗi", p:"chieu"},
-  {t:"14:30–15:00", tag:"rest", n:"Nghỉ ngắn / đi lại", p:"chieu"},
-  {t:"15:00–16:00", tag:"anh", n:"Tiếng Anh — vẫn giữ đều", p:"chieu"},
-  {t:"16:00–16:45", tag:"rest", n:"Tự do / thư giãn — BẮT BUỘC", p:"chieu"},
-  {t:"16:45–17:30", tag:"meal", n:"Ăn tối", p:"toi"},
-  {t:"17:30–18:30", tag:"hoa", n:"Đọc lại tổng hợp công thức/ghi chú", p:"toi"},
-  {t:"18:30–19:15", tag:"rest", n:"(Chèn buổi học thêm cố định nếu trùng)", p:"toi"},
-  {t:"19:15–20:15", tag:"rest", n:"Thư giãn — hít thở sâu", p:"toi"},
-  {t:"20:15–21:00", tag:"prep", n:"Chuẩn bị đồ dùng cho ngày mai", p:"toi"},
-  {t:"21:00–22:00", tag:"sleep", n:"Chuẩn bị ngủ SỚM hơn", p:"toi"},
+const cram=[
+  {t:"05:30–05:45",tag:"rest",n:"Thức dậy — giữ ĐÚNG giờ như mọi ngày",p:"sang"},
+  {t:"05:45–06:15",tag:"sport",n:"Vận động nhẹ 30p — giảm lo âu thi cử",p:"sang"},
+  {t:"06:15–06:45",tag:"meal",n:"Ăn sáng đầy đủ",p:"sang"},
+  {t:"06:45–08:15",tag:"de",n:"Làm 1 đề thi thử — bấm giờ như thi thật",p:"sang"},
+  {t:"08:15–08:45",tag:"de",n:"Chấm bài + khoanh vùng lỗi sai",p:"sang"},
+  {t:"08:45–09:00",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"09:00–10:00",tag:"hoa",n:"Ôn trọng điểm — CHỈ phần vừa sai",p:"sang"},
+  {t:"10:00–10:15",tag:"rest",n:"Nghỉ ngắn",p:"sang"},
+  {t:"10:15–11:15",tag:"toan",n:"Ôn trọng điểm — CHỈ phần vừa sai",p:"sang"},
+  {t:"11:15–12:15",tag:"meal",n:"Ăn trưa",p:"chieu"},
+  {t:"12:15–13:15",tag:"rest",n:"Nghỉ trưa đủ",p:"chieu"},
+  {t:"13:15–14:15",tag:"de",n:"Luyện 1 dạng đề khác",p:"chieu"},
+  {t:"14:15–14:30",tag:"de",n:"Chấm nhanh, ghi chú lỗi",p:"chieu"},
+  {t:"14:30–15:00",tag:"rest",n:"Nghỉ ngắn / đi lại",p:"chieu"},
+  {t:"15:00–16:00",tag:"anh",n:"Tiếng Anh — vẫn giữ đều",p:"chieu"},
+  {t:"16:00–16:45",tag:"rest",n:"Tự do / thư giãn — BẮT BUỘC",p:"chieu"},
+  {t:"16:45–17:30",tag:"meal",n:"Ăn tối",p:"toi"},
+  {t:"17:30–18:30",tag:"hoa",n:"Đọc lại tổng hợp công thức/ghi chú",p:"toi"},
+  {t:"18:30–19:15",tag:"rest",n:"(Chèn buổi học thêm cố định nếu trùng)",p:"toi"},
+  {t:"19:15–20:15",tag:"rest",n:"Thư giãn — hít thở sâu",p:"toi"},
+  {t:"20:15–21:00",tag:"prep",n:"Chuẩn bị đồ dùng cho ngày mai",p:"toi"},
+  {t:"21:00–22:00",tag:"sleep",n:"Chuẩn bị ngủ SỚM hơn",p:"toi"},
 ];
-
-const multiExample = [
-  {mon:"🧪 Hóa", date:"Thứ 4 (2 ngày nữa)", weight:"Rất quan trọng", confidence:"Đang yếu", priority:"① Ưu tiên cao nhất"},
-  {mon:"📐 Toán", date:"Thứ 5 (3 ngày nữa)", weight:"Rất quan trọng", confidence:"Khá ổn", priority:"② Ưu tiên cao"},
-  {mon:"🇬🇧 T.Anh", date:"Mỗi ngày", weight:"Trung bình", confidence:"Ổn định", priority:"③ Duy trì tối thiểu"},
-  {mon:"📖 Văn", date:"Thứ 6 (4 ngày nữa)", weight:"Thấp hơn", confidence:"Khá ổn", priority:"④ Ôn lướt"},
+const multiExample=[
+  {mon:"🧪 Hóa",date:"Thứ 4 (2 ngày nữa)",weight:"Rất quan trọng",confidence:"Đang yếu",priority:"① Ưu tiên cao nhất"},
+  {mon:"📐 Toán",date:"Thứ 5 (3 ngày nữa)",weight:"Rất quan trọng",confidence:"Khá ổn",priority:"② Ưu tiên cao"},
+  {mon:"🇬🇧 T.Anh",date:"Mỗi ngày",weight:"Trung bình",confidence:"Ổn định",priority:"③ Duy trì tối thiểu"},
+  {mon:"📖 Văn",date:"Thứ 6 (4 ngày nữa)",weight:"Thấp hơn",confidence:"Khá ổn",priority:"④ Ôn lướt"},
 ];
 
-/* ============================================================
-   DATE / PHASE HELPERS
-   ============================================================ */
-const WEEKDAY_NAMES = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+/* ===== GLOW UP DATA ===== */
+const GLOWUP_SCORES=[
+  {label:"Overall Attractiveness",score:6.0,max:10,icon:"⭐"},
+  {label:"Photogenic Score",score:5.0,max:10,icon:"📸"},
+  {label:"First Impression",score:5.5,max:10,icon:"👁️"},
+  {label:"Nam tính (Masculinity)",score:6.5,max:10,icon:"💪"},
+  {label:"Harmony",score:6.0,max:10,icon:"⚖️"},
+  {label:"Model Potential",score:4.5,max:10,icon:"🎯"},
+  {label:"Glow Up Potential",score:7.5,max:10,icon:"🚀"},
+  {label:"Confidence Score",score:4.0,max:10,icon:"🔥"},
+];
+const GLOWUP_CHECKLIST=[
+  {id:"hair",status:"red",label:"Kiểu tóc phù hợp",note:"Cắt two-block hoặc crop — thay đổi lớn nhất"},
+  {id:"skin",status:"red",label:"Skincare routine",note:"Rửa mặt + BHA + moisturizer + SPF"},
+  {id:"brow",status:"red",label:"Lông mày được tỉa",note:"Tỉa phần dưới, tạo arch nhẹ"},
+  {id:"posture",status:"red",label:"Tư thế đầu–cổ",note:"Chin tuck, đầu thẳng khi đứng/ngồi"},
+  {id:"eyes",status:"red",label:"Biểu cảm & ánh mắt",note:"Luyện ánh mắt có chủ đích, ngủ đủ giấc"},
+  {id:"lips",status:"yellow",label:"Dưỡng môi",note:"Tẩy tế bào chết + son dưỡng hằng ngày"},
+  {id:"sleep",status:"yellow",label:"Ngủ đủ 7–8 tiếng",note:"Giảm mắt phù, hốc mắt thâm"},
+  {id:"water",status:"yellow",label:"Uống đủ 2L nước/ngày",note:"Da tươi, giảm dầu nhờn"},
+  {id:"bodyfat",status:"yellow",label:"Body fat ~12–15%",note:"Jawline & gò má sẽ tự nổi"},
+  {id:"gym",status:"yellow",label:"Tập gym / thể hình",note:"Vai to + tổng thể ấn tượng hơn"},
+  {id:"spf",status:"red",label:"SPF mỗi ngày",note:"Ngăn thâm sạm, lão hóa sớm"},
+  {id:"teeth",status:"yellow",label:"Chăm sóc răng",note:"Tẩy trắng + nha khoa định kỳ"},
+  {id:"mewing",status:"yellow",label:"Mewing",note:"Đặt lưỡi đúng vị trí — tích lũy dài hạn"},
+  {id:"neck",status:"green",label:"Cổ dài & tỷ lệ tốt",note:"Điểm mạnh — giữ tư thế thẳng"},
+  {id:"lips2",status:"green",label:"Môi đầy đặn tự nhiên",note:"Không cần can thiệp"},
+  {id:"hair2",status:"green",label:"Tóc dày, đen, mọc tốt",note:"Nền tảng tốt để tạo kiểu"},
+  {id:"sym",status:"green",label:"Đối xứng khuôn mặt",note:"Khá đều — không cần lo lắng"},
+  {id:"nose",status:"red",label:"Sống mũi (dài hạn)",note:"Filler hoặc rhinoplasty nếu muốn"},
+  {id:"chin",status:"red",label:"Chin projection (dài hạn)",note:"Cằm lùi — ảnh hưởng profile nhiều"},
+  {id:"cheek",status:"yellow",label:"Gò má (dài hạn)",note:"Giảm mỡ hoặc filler gò má"},
+];
+const GLOWUP_PARTS=[
+  {cat:"urgent",part:"Hair",score:3,strength:"Dày, đen, mọc tốt",weak:"Kiểu tóc xù loạn — phá hỏng tổng thể",fix:"Cắt two-block / crop ngay"},
+  {cat:"urgent",part:"Skin",score:5,strength:"Không mụn viêm nặng",weak:"Dầu nhiều, lỗ chân lông to, thâm mụn",fix:"Rửa mặt + BHA 2% + SPF hằng ngày"},
+  {cat:"urgent",part:"Eyebrows",score:5,strength:"Đậm, nền tốt sẵn",weak:"Chưa tỉa, hình dạng thô, không arch",fix:"Tỉa phần dưới, tạo arch nhẹ — làm ngay"},
+  {cat:"urgent",part:"Posture",score:5,strength:"—",weak:"Cổ đổ về trước, mất đường cổ đẹp",fix:"Chin tuck + tập cơ cổ mỗi ngày"},
+  {cat:"mid",part:"Eyes",score:6.5,strength:"To vừa, mí đôi rõ",weak:"Nhìn mệt, canthal tilt hơi xuống",fix:"Ngủ đủ giấc, luyện ánh mắt chủ động"},
+  {cat:"mid",part:"Lips",score:6.5,strength:"Đầy đặn tự nhiên — điểm mạnh",weak:"Hơi khô, thâm nhẹ",fix:"Son dưỡng + tẩy tế bào chết môi"},
+  {cat:"mid",part:"Jawline",score:5.5,strength:"Có góc cạnh tiềm năng",weak:"Mỡ mặt che khuất, chưa defined",fix:"Giảm body fat → jawline tự nổi"},
+  {cat:"mid",part:"Cheekbones",score:5.5,strength:"Không quá phẳng",weak:"Thiếu definition, chưa nổi",fix:"Giảm mỡ + contour (dài hạn: filler)"},
+  {cat:"good",part:"Neck",score:7,strength:"Dài, tỷ lệ đẹp — hiếm",weak:"Tư thế hơi đổ về trước",fix:"Giữ tư thế thẳng"},
+  {cat:"good",part:"Symmetry",score:7,strength:"Khá đối xứng tự nhiên",weak:"Mắt trái hơi nhỏ hơn một chút",fix:"Góc chụp phù hợp"},
+  {cat:"longterm",part:"Nose Bridge",score:5.5,strength:"Không lệch",weak:"Sống mũi thấp — ảnh hưởng profile nhiều",fix:"Filler tạm thời / rhinoplasty dài hạn"},
+  {cat:"longterm",part:"Chin",score:5.5,strength:"Cân đối nhìn thẳng",weak:"Chin deficiency nhìn nghiêng — profile yếu",fix:"Mewing + chin filler / genioplasty"},
+];
+const GLOWUP_PLAN=[
+  {phase:"⚡ Ngay bây giờ (0–4 tuần)",color:"--glowup",bg:"--glowup-soft",items:[
+    {action:"Cắt tóc lại",detail:"Two-block, crop hoặc side-part — chọn theo cấu trúc mặt oval",impact:"+1.5 điểm"},
+    {action:"Tỉa lông mày",detail:"Tỉa phần dưới, tạo arch nhẹ — giữ nét tự nhiên",impact:"+0.5 điểm"},
+    {action:"Bắt đầu skincare",detail:"Sữa rửa mặt dịu nhẹ → BHA 2% (3x/tuần) → Moisturizer → SPF sáng",impact:"+0.8 điểm"},
+    {action:"Dưỡng môi",detail:"Tẩy tế bào chết môi 1–2x/tuần, son dưỡng không màu hằng ngày",impact:"+0.2 điểm"},
+    {action:"Tư thế & chin tuck",detail:"Đứng thẳng, không cúi đầu khi nhìn điện thoại",impact:"+0.4 điểm"},
+    {action:"Chụp ảnh đúng cách",detail:"Ánh sáng tự nhiên + ngang mặt + biểu cảm có chủ đích",impact:"Ảnh tốt hơn ngay"},
+  ]},
+  {phase:"📅 3–6 tháng",color:"--toan",bg:"--toan-soft",items:[
+    {action:"Giảm body fat 12–15%",detail:"Jawline và gò má sẽ tự nhiên nổi — không cần can thiệp",impact:"+0.8 điểm"},
+    {action:"Tập gym đều đặn",detail:"Vai to + cổ–vai–ngực phát triển, tổng thể ấn tượng hơn",impact:"+0.5 điểm"},
+    {action:"Retinol nồng độ thấp",detail:"Bắt đầu 0.025–0.05% sau 3 tháng dùng BHA — cải thiện texture da",impact:"+0.4 điểm"},
+    {action:"Chăm sóc răng",detail:"Tẩy trắng tại nhà hoặc nha sĩ, giữ vệ sinh răng miệng tốt",impact:"+0.3 điểm"},
+    {action:"Mewing & tư thế hàm",detail:"Thói quen đặt lưỡi đúng, thở mũi — tích lũy dài hạn",impact:"Tích lũy"},
+  ]},
+  {phase:"🗓️ 1–2 năm",color:"--de",bg:"--de-soft",items:[
+    {action:"Rhinoplasty / filler mũi",detail:"Nâng sống mũi + tip refinement — thay đổi lớn nhất với profile",impact:"+0.5–0.8 điểm"},
+    {action:"Chin filler / genioplasty",detail:"Cằm projection tốt hơn = profile mạnh hơn hẳn",impact:"+0.4–0.7 điểm"},
+    {action:"Duy trì thể hình",detail:"Gym đều đặn, body fat ổn định — tổng thể ấn tượng bền vững",impact:"Duy trì"},
+    {action:"Niềng răng nếu cần",detail:"Cải thiện bite, có thể ảnh hưởng profile tích cực",impact:"+0.2–0.4 điểm"},
+  ]},
+];
+const GLOWUP_CELEBS=[
+  {name:"Sơn Tùng M-TP",similar:"Cấu trúc mặt ĐNA, mắt đôi, môi đầy",diff:"Jawline sắc hơn, mũi cao hơn, tóc được đầu tư rất kỹ",learn:"Tóc + styling tạo ra 60% ấn tượng đầu tiên"},
+  {name:"Jack (ca sĩ Việt)",similar:"Khuôn mặt oval, đặc điểm mềm mại",diff:"Gò má cao hơn, midface projection tốt hơn",learn:"Gò má cao tạo sự khác biệt lớn nhất với khuôn mặt"},
+  {name:"Noo Phước Thịnh",similar:"Cấu trúc tổng thể, màu da tự nhiên",diff:"Jawline defined hơn, tóc luôn chăm chút",learn:"Tóc + jawline = visual impact lớn nhất"},
+];
 
-// Heuristic: school year ~ Sept 5 → end of May; summer break ~ June 1 → Sept 4.
-// Can be overridden manually via the phase banner / sidebar button if it ever drifts
-// from the real calendar (e.g. school ends early, holidays shift).
-function detectPhase(date){
-  const m = date.getMonth(); // 0=Jan ... 11=Dec
-  if(m===5 || m===6 || m===7) return "summer";
-  if(m===8 && date.getDate() < 5) return "summer";
-  return "school";
-}
+/* ===== DATE / PHASE HELPERS ===== */
+const WEEKDAY_NAMES=["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+function detectPhase(date){const m=date.getMonth();if(m===5||m===6||m===7)return"summer";if(m===8&&date.getDate()<5)return"summer";return"school";}
+let phaseOverride=null;
+function getPhase(){return phaseOverride||detectPhase(new Date());}
+function summerDayIdFor(date){const d=date.getDay();if(d===0)return"D";if(d===2)return"B";if(d===4)return"C";return"A";}
+function schoolDayIdFor(date){const d=date.getDay();if(d===0)return"S";if(d===2)return"T3";if(d===4)return"T5";return"N";}
+function daysUntilSep5(date){const y=date.getFullYear();let t=new Date(y,8,5);if(date>=t)t=new Date(y+1,8,5);return Math.ceil((t-date)/86400000);}
 
-let phaseOverride = null; // "summer" | "school" | null = theo tự động — được nạp lại ở phần Init dưới cùng
-function getPhase(){
-  return phaseOverride || detectPhase(new Date());
-}
+/* ===== STORAGE ===== */
+const memoryStore={};
+function storageGet(key){try{return window.localStorage.getItem(key);}catch(e){return(key in memoryStore)?memoryStore[key]:null;}}
+function storageSet(key,val){try{window.localStorage.setItem(key,val);}catch(e){memoryStore[key]=val;}}
+function todayISO(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function getChecklist(){try{return JSON.parse(storageGet("choa_checklist")||"{}");}catch(e){return{};}}
+function setChecklist(obj){storageSet("choa_checklist",JSON.stringify(obj));}
+function isChecked(rowId){const day=getChecklist()[todayISO()]||{};return!!day[rowId];}
+function toggleChecked(rowId,checked){const list=getChecklist();const key=todayISO();if(!list[key])list[key]={};list[key][rowId]=checked;setChecklist(list);bumpActivity(key,list[key]);}
+function getActivity(){try{return JSON.parse(storageGet("choa_activity")||"{}");}catch(e){return{};}}
+function bumpActivity(dateKey,dayChecklist){const count=Object.values(dayChecklist).filter(Boolean).length;const act=getActivity();act[dateKey]=count;storageSet("choa_activity",JSON.stringify(act));}
+function getStreak(){const act=getActivity();let d=new Date();if(!(act[todayISO(d)]>0))d.setDate(d.getDate()-1);let s=0;while(act[todayISO(d)]>0){s++;d.setDate(d.getDate()-1);}return s;}
+function getGlowupChecklist(){try{return JSON.parse(storageGet("choa_glowup_check")||"{}");}catch(e){return{};}}
+function setGlowupChecklist(obj){storageSet("choa_glowup_check",JSON.stringify(obj));}
+function isGlowupChecked(id){return!!getGlowupChecklist()[id];}
+function toggleGlowupCheck(id,val){const c=getGlowupChecklist();c[id]=val;setGlowupChecklist(c);}
 
-function summerDayIdFor(date){
-  const dow = date.getDay(); // 0=Sun..6=Sat
-  if(dow===0) return "D";
-  if(dow===2) return "B";
-  if(dow===4) return "C";
-  return "A"; // T2 · T4 · T6 · T7
-}
-function schoolDayIdFor(date){
-  const dow = date.getDay();
-  if(dow===0) return "S";
-  if(dow===2) return "T3";
-  if(dow===4) return "T5";
-  return "N"; // T2 · T4 · T6 · T7
-}
-
-function daysUntilSep5(date){
-  const y = date.getFullYear();
-  let target = new Date(y, 8, 5);
-  if(date >= target) target = new Date(y+1, 8, 5);
-  return Math.ceil((target - date) / 86400000);
-}
-
-/* ============================================================
-   LOCAL STORAGE — tick việc đã làm + streak
-   Lưu trên máy/trình duyệt này. Có dự phòng bộ nhớ tạm nếu trình
-   duyệt chặn localStorage (vd. xem trước trong khung chat) để
-   trang không bị lỗi — khi đó dữ liệu chỉ tồn tại trong phiên xem.
-   ============================================================ */
-const memoryStore = {};
-function storageGet(key){
-  try{ return window.localStorage.getItem(key); }
-  catch(e){ return (key in memoryStore) ? memoryStore[key] : null; }
-}
-function storageSet(key, val){
-  try{ window.localStorage.setItem(key, val); }
-  catch(e){ memoryStore[key] = val; }
-}
-
-function todayISO(d){
-  d = d || new Date();
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-
-function getChecklist(){
-  try{ return JSON.parse(storageGet("choa_checklist") || "{}"); }
-  catch(e){ return {}; }
-}
-function setChecklist(obj){ storageSet("choa_checklist", JSON.stringify(obj)); }
-
-function isChecked(rowId){
-  const day = getChecklist()[todayISO()] || {};
-  return !!day[rowId];
-}
-function toggleChecked(rowId, checked){
-  const list = getChecklist();
-  const key = todayISO();
-  if(!list[key]) list[key] = {};
-  list[key][rowId] = checked;
-  setChecklist(list);
-  bumpActivity(key, list[key]);
-}
-
-function getActivity(){
-  try{ return JSON.parse(storageGet("choa_activity") || "{}"); }
-  catch(e){ return {}; }
-}
-function bumpActivity(dateKey, dayChecklist){
-  const count = Object.values(dayChecklist).filter(Boolean).length;
-  const act = getActivity();
-  act[dateKey] = count;
-  storageSet("choa_activity", JSON.stringify(act));
-}
-function getStreak(){
-  const act = getActivity();
-  let d = new Date();
-  if(!(act[todayISO(d)] > 0)) d.setDate(d.getDate()-1);
-  let streak = 0;
-  while(act[todayISO(d)] > 0){
-    streak++;
-    d.setDate(d.getDate()-1);
-  }
-  return streak;
-}
-
-/* ============================================================
-   RENDER HELPERS
-   ============================================================ */
-function isRowNow(timeStr, nowMinutes){
-  const parts = timeStr.split("–");
-  const toMin = (s)=>{ const hm = s.split(":").map(Number); return hm[0]*60+hm[1]; };
-  const start = toMin(parts[0]);
-  if(parts.length===1) return nowMinutes >= start && nowMinutes < start+15;
-  const end = toMin(parts[1]);
-  return nowMinutes >= start && nowMinutes < end;
-}
-
-function rowsToHTML(rows, opts){
-  opts = opts || {};
-  const datasetId = opts.datasetId || null;
-  const nowMinutes = opts.highlightNow ? (()=>{ const n=new Date(); return n.getHours()*60+n.getMinutes(); })() : null;
-
-  const groups = {sang:[], chieu:[], toi:[]};
-  rows.forEach((r,i)=>groups[r.p].push({...r, _idx:i}));
-  let html = "";
-  ["sang","chieu","toi"].forEach(p=>{
-    if(groups[p].length===0) return;
-    html += `<div class="period-block"><div class="period-head">${PERIOD_LABEL[p]}<span class="bar" aria-hidden="true"></span></div>`;
-    html += `<div class="schedule-table-wrapper"><table class="sched" aria-label="Lịch ${PERIOD_LABEL[p]}"><tbody>`;
-    groups[p].forEach(r=>{
-      const tg = TAGS[r.tag];
-      const rowId = datasetId ? `${datasetId}_${r._idx}` : null;
-      const checked = rowId ? isChecked(rowId) : false;
-      const isNow = nowMinutes!==null && isRowNow(r.t, nowMinutes);
-      const trClasses = [isNow?"now-row":"", checked?"row-done":""].filter(Boolean).join(" ");
-      html += `<tr${trClasses?` class="${trClasses}"`:""}>
-        ${rowId ? `<td class="chk"><input type="checkbox" class="rowcheck" aria-label="Đã hoàn thành: ${r.n}" ${checked?"checked":""} data-rowid="${rowId}"></td>` : ""}
+/* ===== SCHEDULE RENDER ===== */
+function isRowNow(timeStr,nowMinutes){const parts=timeStr.split("–");const toMin=(s)=>{const hm=s.split(":").map(Number);return hm[0]*60+hm[1];};const start=toMin(parts[0]);if(parts.length===1)return nowMinutes>=start&&nowMinutes<start+15;const end=toMin(parts[1]);return nowMinutes>=start&&nowMinutes<end;}
+function rowsToHTML(rows,opts){opts=opts||{};const datasetId=opts.datasetId||null;const nowMinutes=opts.highlightNow?(()=>{const n=new Date();return n.getHours()*60+n.getMinutes();})():null;const groups={sang:[],chieu:[],toi:[]};rows.forEach((r,i)=>groups[r.p].push({...r,_idx:i}));let html="";["sang","chieu","toi"].forEach(p=>{if(groups[p].length===0)return;html+=`<div class="period-block"><div class="period-head">${PERIOD_LABEL[p]}<span class="bar" aria-hidden="true"></span></div>`;html+=`<div class="schedule-table-wrapper"><table class="sched" aria-label="Lịch ${PERIOD_LABEL[p]}"><tbody>`;groups[p].forEach(r=>{const tg=TAGS[r.tag];const rowId=datasetId?`${datasetId}_${r._idx}`:null;const checked=rowId?isChecked(rowId):false;const isNow=nowMinutes!==null&&isRowNow(r.t,nowMinutes);const trClasses=[isNow?"now-row":"",checked?"row-done":""].filter(Boolean).join(" ");html+=`<tr${trClasses?` class="${trClasses}"`:""}>
+        ${rowId?`<td class="chk"><input type="checkbox" class="rowcheck" aria-label="Đã hoàn thành: ${r.n}" ${checked?"checked":""} data-rowid="${rowId}"></td>`:""}
         <td class="time mono">${r.t}</td>
         <td class="tag"><span class="tagpill" style="background:var(${tg.cs});color:var(${tg.c});">${ICONS[tg.icon]}${tg.name}</span></td>
         <td class="note">${r.n}</td>
-      </tr>`;
-    });
-    html += `</tbody></table></div></div>`;
-  });
-  return html;
-}
+      </tr>`;});html+=`</tbody></table></div></div>`;});return html;}
+function legendHTML(keys){return`<div class="legend">${keys.map(k=>{const tg=TAGS[k];return`<div class="item"><span class="sw" style="background:var(${tg.c});" aria-hidden="true"></span>${ICONS[tg.icon]}${tg.name}</div>`;}).join("")}</div>`;}
+function progressNoteHTML(datasetId,total){const day=getChecklist()[todayISO()]||{};const done=Object.keys(day).filter(k=>k.startsWith(datasetId+"_")&&day[k]).length;return`<div class="progress-note">✅ Hoàn thành hôm nay <span class="pn-count" data-total="${total}">${done}/${total}</span></div>`;}
+function wireRowChecks(container,datasetId){container.querySelectorAll(".rowcheck").forEach(cb=>{cb.addEventListener("change",()=>{toggleChecked(cb.dataset.rowid,cb.checked);const tr=cb.closest("tr");if(tr)tr.classList.toggle("row-done",cb.checked);const countEl=container.querySelector(".pn-count");if(countEl){const day=getChecklist()[todayISO()]||{};const done=Object.keys(day).filter(k=>k.startsWith(datasetId+"_")&&day[k]).length;countEl.textContent=`${done}/${countEl.dataset.total}`;}refreshPhaseBanner();});});}
 
-function legendHTML(keys){
-  return `<div class="legend">${keys.map(k=>{
-    const tg=TAGS[k];
-    return `<div class="item"><span class="sw" style="background:var(${tg.c});" aria-hidden="true"></span>${ICONS[tg.icon]}${tg.name}</div>`;
-  }).join("")}</div>`;
-}
-
-function progressNoteHTML(datasetId, total){
-  const day = getChecklist()[todayISO()] || {};
-  const done = Object.keys(day).filter(k=>k.startsWith(datasetId+"_") && day[k]).length;
-  return `<div class="progress-note">✅ Hoàn thành hôm nay <span class="pn-count" data-total="${total}">${done}/${total}</span></div>`;
-}
-
-function wireRowChecks(container, datasetId){
-  container.querySelectorAll(".rowcheck").forEach(cb=>{
-    cb.addEventListener("change", ()=>{
-      toggleChecked(cb.dataset.rowid, cb.checked);
-      const tr = cb.closest("tr");
-      if(tr) tr.classList.toggle("row-done", cb.checked);
-      const countEl = container.querySelector(".pn-count");
-      if(countEl){
-        const day = getChecklist()[todayISO()] || {};
-        const done = Object.keys(day).filter(k=>k.startsWith(datasetId+"_") && day[k]).length;
-        countEl.textContent = `${done}/${countEl.dataset.total}`;
-      }
-      refreshPhaseBanner();
-    });
-  });
-}
-
-/* ============================================================
-   PANEL DEFINITIONS
-   ============================================================ */
-const NAV = [
-  {id:"overview", icon:"chart",    label:"Tổng quan"},
-  {id:"summer",   icon:"sun",      label:"Lịch Hè"},
-  {id:"school",   icon:"building", label:"Năm Học"},
-  {id:"special",  icon:"target",   label:"Đặc Biệt"},
-  {id:"stats",    icon:"flame",    label:"Thống Kê"},
-  {id:"music",    icon:"music",    label:"Nhạc Nền"},
+/* ===== NAV ===== */
+const NAV=[
+  {id:"overview",icon:"chart",label:"Tổng quan"},
+  {id:"summer",icon:"sun",label:"Lịch Hè"},
+  {id:"school",icon:"building",label:"Năm Học"},
+  {id:"special",icon:"target",label:"Đặc Biệt"},
+  {id:"glowup",icon:"mirror",label:"Glow Up"},
+  {id:"stats",icon:"flame",label:"Thống Kê"},
+  {id:"music",icon:"music",label:"Nhạc Nền"},
 ];
 
-function buildOverview(){
-  return `
+/* ===== PANEL BUILDERS ===== */
+function buildOverview(){return`
   <div class="hero">
     <div class="eyebrow">Lộ trình cá nhân hóa</div>
     <h2 class="display">11 tháng để biến mục tiêu Chuyên Hóa thành hiện thực</h2>
@@ -1799,30 +687,15 @@ function buildOverview(){
       <div class="stat"><div class="num" id="statSport">3×30p</div><div class="lab">Thể thao/tuần</div></div>
     </div>
   </div>
-
   <div class="card todaycard" id="todayCard"></div>
-
   <h3 class="sectiontitle"><span class="dot" aria-hidden="true"></span>Vì sao sắp xếp như vậy?</h3>
-  <p class="lead">Bốn nguyên tắc quyết định cấu trúc lịch — dựa trên cách bộ não hoạt động trong ngày.</p>
+  <p class="lead">Bốn nguyên tắc quyết định cấu trúc lịch.</p>
   <div class="analysis-grid">
-    <div class="card">
-      <h4>🧠 Môn khó nhất → đầu óc tỉnh táo nhất</h4>
-      <p>Sau một đêm ngủ, não phục hồi năng lượng, tập trung tốt nhất 2–3 giờ đầu. <b>Hóa</b> (ưu tiên #1) luôn đặt 6h45–8h30.</p>
-    </div>
-    <div class="card">
-      <h4>📐 Toán đi liền sau Hóa</h4>
-      <p>Toán cần tư duy tương tự Hóa, học liền sau khi não đã "vào mạch" hiệu quả hơn tách rời.</p>
-    </div>
-    <div class="card">
-      <h4>📝 Làm đề → giữa buổi</h4>
-      <p>Luyện đề hiệu quả nhất khi áp dụng <i>ngay</i> kiến thức vừa học, lúc còn "nóng".</p>
-    </div>
-    <div class="card">
-      <h4>📖 Văn & Anh → năng lượng thấp</h4>
-      <p>Sau trưa cơ thể tụt năng lượng — lý tưởng cho Văn và Tiếng Anh, không cần tư duy logic căng.</p>
-    </div>
+    <div class="card"><h4>🧠 Môn khó nhất → đầu óc tỉnh táo nhất</h4><p>Sau một đêm ngủ, não phục hồi năng lượng, tập trung tốt nhất 2–3 giờ đầu. <b>Hóa</b> (ưu tiên #1) luôn đặt 6h45–8h30.</p></div>
+    <div class="card"><h4>📐 Toán đi liền sau Hóa</h4><p>Toán cần tư duy tương tự Hóa, học liền sau khi não đã "vào mạch" hiệu quả hơn tách rời.</p></div>
+    <div class="card"><h4>📝 Làm đề → giữa buổi</h4><p>Luyện đề hiệu quả nhất khi áp dụng <i>ngay</i> kiến thức vừa học, lúc còn "nóng".</p></div>
+    <div class="card"><h4>📖 Văn & Anh → năng lượng thấp</h4><p>Sau trưa cơ thể tụt năng lượng — lý tưởng cho Văn và Tiếng Anh, không cần tư duy logic căng.</p></div>
   </div>
-
   <h3 class="sectiontitle"><span class="dot" style="background:var(--anh);" aria-hidden="true"></span>Cách tránh quá tải</h3>
   <div class="callout warn">⚠️ 7 giờ tự học/ngày mùa hè là cường độ <b>cao</b>, chỉ bền vững nếu có "van an toàn". Nếu thấy đuối, chuyển ngay sang lịch "Mất động lực" ở tab Đặc Biệt.</div>
   <div class="analysis-grid">
@@ -1832,7 +705,6 @@ function buildOverview(){
     <div class="card"><h4>💪 Thể thao giảm stress</h4><p>30 phút vận động tăng tập trung, không nên cắt bỏ khi bận.</p></div>
   </div>
   <div class="callout cool">💡 Giấc ngủ: 5h30–22h00 = 7h30/ngày. Tuổi 14 cần 8–10h. Nếu được, ngủ sớm hơn 30p vào T2/4/6/7 để bù.</div>
-
   <h3 class="sectiontitle"><span class="dot" style="background:var(--toan);" aria-hidden="true"></span>Cách duy trì lâu dài</h3>
   <div class="timeline-map">
     <div class="tm-row"><div class="tlab mono">Hằng ngày</div><div class="tbody"><b>Giữ đúng giờ dậy/ngủ</b><span>Đồng hồ sinh học ổn định là nền tảng của sự tập trung.</span></div></div>
@@ -1841,540 +713,360 @@ function buildOverview(){
     <div class="tm-row"><div class="tlab mono">Mỗi tuần</div><div class="tbody"><b>Cho phép 1 buổi lệch</b><span>Đám tiệc, mệt, ốm — lệch 1 buổi không phải thất bại.</span></div></div>
     <div class="tm-row"><div class="tlab mono">Luôn luôn</div><div class="tbody"><b>Người thân hỗ trợ nhẹ</b><span>Lời nhắc nhẹ nhàng hiệu quả hơn giám sát căng thẳng.</span></div></div>
   </div>
-  <footer class="note">Thiết kế riêng cho Nguyễn Doãn Hoàng · Mục tiêu: Chuyên Hóa — Quốc Học Huế 🧪</footer>
-  `;
-}
-
-function buildSummer(){
-  return `
+  <footer class="note">Thiết kế riêng cho Nguyễn Doãn Hoàng · Mục tiêu: Chuyên Hóa — Quốc Học Huế 🧪</footer>`;}
+function buildSummer(){return`
   <h2 class="display panel-title">☀️ Lịch Hè hiện tại</h2>
   <p class="lead">Áp dụng đến hết <b>4/9</b> — giai đoạn "vàng" xây nền Hóa/Toán thật chắc trước năm học.</p>
   <div class="pillrow" id="summerPills" role="tablist" aria-label="Chọn ngày"></div>
   ${legendHTML(["hoa","toan","anh","de","van","sport","rest","meal","prep","sleep"])}
-  <div class="card" id="summerTable"></div>
-  `;
-}
-
-function buildSchool(){
-  return `
+  <div class="card" id="summerTable"></div>`;}
+function buildSchool(){return`
   <h2 class="display panel-title">🏫 Lịch Năm Học</h2>
   <p class="lead">Áp dụng từ <b>5/9</b> — buổi sáng 7h00–11h30, tự học dồn vào chiều/tối.</p>
   <div class="pillrow" id="schoolPills" role="tablist" aria-label="Chọn ngày"></div>
   ${legendHTML(["school","hoa","toan","anh","de","van","sport","rest","meal","prep","sleep"])}
-  <div class="card" id="schoolTable"></div>
-  `;
-}
-
-function buildSpecial(){
-  return `
+  <div class="card" id="schoolTable"></div>`;}
+function buildSpecial(){return`
   <h2 class="display panel-title">🎯 Tình Huống Đặc Biệt</h2>
   <p class="lead">Ba "chế độ" dùng khi mọi thứ không diễn ra như bình thường.</p>
   <div class="pillrow" id="specialPills" role="tablist" aria-label="Chọn chế độ"></div>
-  <div id="specialBody"></div>
-  `;
-}
-
-function specialCram(){
-  return `
+  <div id="specialBody"></div>`;}
+function specialCram(){return`
   <div class="callout">🚀 <b>Nước rút (1–2 tuần trước thi):</b> không học mới · chỉ ôn trọng điểm + luyện đề bấm giờ · phân tích lỗi sai kỹ · ngủ đủ tuyệt đối · giữ thể thao nhẹ.</div>
   ${legendHTML(["de","hoa","toan","anh","sport","rest","meal","prep","sleep"])}
-  <div class="card">${rowsToHTML(cram)}</div>
-  `;
-}
-
-function specialLow(){
-  return `
+  <div class="card">${rowsToHTML(cram)}</div>`;}
+function specialLow(){return`
   <div class="callout warn">🔋 <b>Khi mất động lực:</b> mục tiêu là "không bỏ nếp". Giảm độ khó, giảm thời lượng, giữ đều đặn.</div>
   <div class="analysis-grid">
-    <div class="card">
-      <h4>✅ 3 việc nhỏ thay cả thời gian biểu</h4>
-      <ul>
-        <li><b>1 việc dễ trước</b> (15p từ vựng) — tạo cảm giác "đã làm được".</li>
-        <li><b>1 khối 25–30p</b> Hóa hoặc Toán — chỉ cần bắt đầu.</li>
-        <li><b>1 việc tối thiểu</b>: nộp bài TA trước 23h.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4>🌤️ Vẫn giữ</h4>
-      <ul>
-        <li>Giờ dậy & ngủ — KHÔNG đổi.</li>
-        <li>30p vận động ngoài trời.</li>
-        <li>Nói chuyện với người thân.</li>
-      </ul>
-    </div>
+    <div class="card"><h4>✅ 3 việc nhỏ thay cả thời gian biểu</h4><ul><li><b>1 việc dễ trước</b> (15p từ vựng) — tạo cảm giác "đã làm được".</li><li><b>1 khối 25–30p</b> Hóa hoặc Toán — chỉ cần bắt đầu.</li><li><b>1 việc tối thiểu</b>: nộp bài TA trước 23h.</li></ul></div>
+    <div class="card"><h4>🌤️ Vẫn giữ</h4><ul><li>Giờ dậy & ngủ — KHÔNG đổi.</li><li>30p vận động ngoài trời.</li><li>Nói chuyện với người thân.</li></ul></div>
   </div>
-  <div class="callout cool">💬 Một ngày nhẹ không làm chậm mục tiêu — nó giúp không bỏ cuộc giữa đường.</div>
-  `;
-}
-
-function specialMulti(){
-  let rows = multiExample.map(r=>`
-    <tr>
-      <td class="note"><b>${r.mon}</b></td>
-      <td class="note">${r.date}</td>
-      <td class="note">${r.weight}</td>
-      <td class="note">${r.confidence}</td>
-      <td class="note"><b>${r.priority}</b></td>
-    </tr>`).join("");
-  return `
+  <div class="callout cool">💬 Một ngày nhẹ không làm chậm mục tiêu — nó giúp không bỏ cuộc giữa đường.</div>`;}
+function specialMulti(){let rows=multiExample.map(r=>`<tr><td class="note"><b>${r.mon}</b></td><td class="note">${r.date}</td><td class="note">${r.weight}</td><td class="note">${r.confidence}</td><td class="note"><b>${r.priority}</b></td></tr>`).join("");return`
   <div class="callout">⚠️ <b>Nhiều bài KT cùng lúc:</b> xếp ưu tiên theo: <b>ngày thi gần</b>, <b>mức quan trọng</b>, <b>mức tự tin</b>.</div>
-  <div class="card">
-    <h4 style="font-family:'Fraunces',serif;margin:0 0 8px;">📋 Ma trận ưu tiên</h4>
-    <div class="schedule-table-wrapper">
-      <table class="sched" aria-label="Ma trận ưu tiên"><tbody>
-        <tr style="border-block-end:2px solid var(--ink);">
-          <td class="note"><b>Môn</b></td><td class="note"><b>Ngày thi</b></td><td class="note"><b>Quan trọng</b></td><td class="note"><b>Tự tin</b></td><td class="note"><b>Ưu tiên</b></td>
-        </tr>
-        ${rows}
-      </tbody></table>
+  <div class="card"><h4 style="font-family:'Fraunces',serif;margin:0 0 8px;">📋 Ma trận ưu tiên</h4>
+    <div class="schedule-table-wrapper"><table class="sched" aria-label="Ma trận ưu tiên"><tbody>
+      <tr style="border-block-end:2px solid var(--ink);"><td class="note"><b>Môn</b></td><td class="note"><b>Ngày thi</b></td><td class="note"><b>Quan trọng</b></td><td class="note"><b>Tự tin</b></td><td class="note"><b>Ưu tiên</b></td></tr>
+      ${rows}</tbody></table></div></div>
+  <div class="callout cool">💡 Hóa & Toán không về 0 — chỉ giảm tạm thời. Văn có thể "ôn lướt".</div>`;}
+
+/* ===== GLOW UP PANEL ===== */
+function glowupScoreColor(s){if(s>=7)return"--hoa";if(s>=5.5)return"--anh";return"--de";}
+function glowupStatusIcon(status){if(status==="green")return`<span style="color:var(--ok);font-weight:800;" aria-label="Đã tốt">✅</span>`;if(status==="yellow")return`<span style="color:var(--warn-mid);font-weight:800;" aria-label="Nên cải thiện">🟡</span>`;return`<span style="color:var(--red-flag);font-weight:800;" aria-label="Cần ưu tiên">🔴</span>`;}
+function buildGlowup(){return`
+  <div class="hero" style="background:linear-gradient(160deg,var(--glowup-soft) 0%,var(--card) 60%);">
+    <div class="eyebrow" style="color:var(--glowup);">Glow Up Max Plan</div>
+    <h2 class="display">Từ 6.0 → 8.2/10<br>Lộ trình thẩm mỹ cá nhân</h2>
+    <p class="lede">Phân tích trung thực, không tâng bốc. Phần lớn vấn đề đến từ grooming, tóc và da — hoàn toàn có thể cải thiện ngay hôm nay.</p>
+    <div class="statrow">
+      <div class="stat"><div class="num" style="color:var(--glowup);">6.0</div><div class="lab">Điểm hiện tại</div></div>
+      <div class="stat"><div class="num" style="color:var(--hoa);">8.2</div><div class="lab">Tiềm năng tối đa</div></div>
+      <div class="stat"><div class="num" style="color:var(--toan);">7.5</div><div class="lab">Glow Up Potential</div></div>
+      <div class="stat"><div class="num" style="color:var(--anh);">5</div><div class="lab">Việc làm ngay</div></div>
     </div>
   </div>
-  <div class="callout cool">💡 Hóa & Toán không về 0 — chỉ giảm tạm thời. Văn có thể "ôn lướt".</div>
-  `;
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--glowup);" aria-hidden="true"></span>Chấm điểm tổng quan</h3>
+  <div class="analysis-grid" id="glowupScoreGrid"></div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--hoa);" aria-hidden="true"></span>Looksmax Checklist</h3>
+  <p class="lead">Tích vào khi đã thực hiện — tiến độ được lưu trên thiết bị.</p>
+  <div class="card" id="glowupChecklist"></div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--anh);" aria-hidden="true"></span>Phân tích từng bộ phận</h3>
+  <div class="pillrow" id="glowupPartPills" role="tablist" aria-label="Lọc bộ phận"></div>
+  <div id="glowupPartsGrid"></div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--toan);" aria-hidden="true"></span>Glow Up Plan — 3 giai đoạn</h3>
+  <div id="glowupPlan"></div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--de);" aria-hidden="true"></span>So sánh người nổi tiếng</h3>
+  <div class="analysis-grid" id="glowupCelebs"></div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--van);" aria-hidden="true"></span>Cải thiện cách chụp ảnh ngay</h3>
+  <div class="callout warn">
+    📸 <b>Ảnh hiện tại đang kéo điểm xuống nhiều:</b> ánh sáng vàng nhân tạo, góc lệch, biểu cảm trống rỗng. Thay đổi cách chụp → điểm ngoại hình tăng ngay lập tức.
+    <ul style="margin:8px 0 0 16px;font-size:var(--text-2xs);line-height:1.7;">
+      <li>✅ Ánh sáng <b>tự nhiên ban ngày</b> — đứng gần cửa sổ</li>
+      <li>✅ Camera <b>ngang mặt</b>, cách 60–80cm — không góc dưới lên</li>
+      <li>✅ Biểu cảm <b>có chủ đích</b> — không "mặt đơ"</li>
+      <li>✅ <b>Tóc gọn gàng</b> trước khi chụp</li>
+      <li>✅ <b>Không filter</b> để đánh giá thực tế</li>
+      <li>✅ Thêm ảnh <b>cười tự nhiên</b> để đánh giá răng/smile</li>
+    </ul>
+  </div>
+
+  <h3 class="sectiontitle"><span class="dot" style="background:var(--glowup);" aria-hidden="true"></span>Top 5 việc làm ngay hôm nay</h3>
+  <div class="card" id="glowupTop5"></div>
+  <footer class="note">Phân tích dựa trên tiêu chuẩn thẩm mỹ hiện đại · Chỉ là ước lượng, không phải tư vấn y tế 🪞</footer>`;}
+
+function wireGlowup(){
+  const sg=document.getElementById("glowupScoreGrid");
+  if(sg)sg.innerHTML=GLOWUP_SCORES.map(s=>{const c=glowupScoreColor(s.score);const pct=(s.score/s.max)*100;return`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-block-end:6px;"><span style="font-size:var(--text-xs);font-weight:700;">${s.icon} ${s.label}</span><span style="font-family:'Fraunces',serif;font-size:var(--text-lg);font-weight:700;color:var(${c});">${s.score}/10</span></div><div style="background:var(--line-soft);border-radius:999px;block-size:6px;overflow:hidden;"><div style="background:var(${c});block-size:100%;inline-size:${pct}%;border-radius:999px;transition:inline-size .5s ease;"></div></div></div>`;}).join("");
+  
+  const cl=document.getElementById("glowupChecklist");
+  if(cl){
+    const checked=getGlowupChecklist();
+    const groups={red:[],yellow:[],green:[]};
+    GLOWUP_CHECKLIST.forEach(i=>groups[i.status].push(i));
+    let html="";
+    [{key:"red",label:"🔴 Cần ưu tiên"},{key:"yellow",label:"🟡 Nên cải thiện"},{key:"green",label:"✅ Đã tốt"}].forEach(g=>{
+      if(!groups[g.key].length)return;
+      html+=`<div style="font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);font-weight:700;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;padding:10px 0 4px;border-block-end:1px solid var(--line);margin-block-end:4px;">${g.label}</div>`;
+      html+=groups[g.key].map(item=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:clamp(5px,0.8vw,8px) 0;border-block-end:1px solid var(--line-soft);cursor:pointer;"><input type="checkbox" class="rowcheck glowup-chk" data-gid="${item.id}" ${checked[item.id]?"checked":""}><span style="flex:1;min-inline-size:0;"><span style="display:block;font-size:var(--text-xs);font-weight:700;line-height:1.3;">${item.label}</span><span style="display:block;font-size:var(--text-2xs);color:var(--ink-soft);margin-block-start:1px;line-height:1.4;">${item.note}</span></span></label>`).join("");
+    });
+    cl.innerHTML=`<div>${html}</div>`;
+    cl.querySelectorAll(".glowup-chk").forEach(cb=>{cb.addEventListener("change",()=>{toggleGlowupCheck(cb.dataset.gid,cb.checked);});});
+  }
+
+  wireGlowupParts("all");
+  const pillrow=document.getElementById("glowupPartPills");
+  if(pillrow){
+    const cats=[{id:"all",label:"🔎 Tất cả"},{id:"urgent",label:"🔴 Cấp bách"},{id:"mid",label:"🟡 Trung bình"},{id:"good",label:"✅ Điểm mạnh"},{id:"longterm",label:"🗓️ Dài hạn"}];
+    pillrow.innerHTML=cats.map(c=>`<button class="pill ${c.id==="all"?"active":""}" data-cat="${c.id}" role="tab" aria-selected="${c.id==="all"}">${c.label}</button>`).join("");
+    pillrow.querySelectorAll(".pill").forEach(btn=>{btn.addEventListener("click",()=>{pillrow.querySelectorAll(".pill").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});btn.classList.add("active");btn.setAttribute("aria-selected","true");wireGlowupParts(btn.dataset.cat);});});
+  }
+
+  const planEl=document.getElementById("glowupPlan");
+  if(planEl)planEl.innerHTML=GLOWUP_PLAN.map(phase=>`<div class="callout" style="border-inline-start-color:var(${phase.color});background:var(${phase.bg});color:var(--ink);margin-block-end:8px;"><div style="font-family:'Fraunces',serif;font-size:var(--text-md);font-weight:700;color:var(${phase.color});margin-block-end:8px;">${phase.phase}</div>${phase.items.map(item=>`<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-block-end:1px solid color-mix(in srgb,var(${phase.color}) 20%,transparent);"><span style="flex:1;min-inline-size:0;"><b style="display:block;font-size:var(--text-xs);line-height:1.3;">${item.action}</b><span style="font-size:var(--text-2xs);color:var(--ink-soft);line-height:1.4;">${item.detail}</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);color:var(${phase.color});white-space:nowrap;font-weight:700;flex-shrink:0;">${item.impact}</span></div>`).join("")}</div>`).join("");
+
+  const celebEl=document.getElementById("glowupCelebs");
+  if(celebEl)celebEl.innerHTML=GLOWUP_CELEBS.map(c=>`<div class="card"><h4 style="font-family:'Fraunces',serif;font-size:var(--text-sm);margin:0 0 8px;color:var(--glowup);">🎤 ${c.name}</h4><div style="font-size:var(--text-2xs);line-height:1.6;"><div style="margin-block-end:4px;"><b>Giống:</b> <span style="color:var(--ink-soft);">${c.similar}</span></div><div style="margin-block-end:4px;"><b>Khác:</b> <span style="color:var(--ink-soft);">${c.diff}</span></div><div style="background:var(--hoa-soft);color:var(--hoa);border-radius:6px;padding:4px 8px;margin-block-start:6px;font-weight:700;">💡 Học được: ${c.learn}</div></div></div>`).join("");
+
+  const t5=document.getElementById("glowupTop5");
+  if(t5){const top5=[{n:1,action:"Cắt tóc two-block hoặc crop",impact:"+1.0–1.5 điểm ngay lập tức"},{n:2,action:"Tỉa lông mày — tạo arch nhẹ",impact:"+0.3–0.5 điểm"},{n:3,action:"Bắt đầu skincare: rửa mặt + BHA + SPF",impact:"+0.5–0.8 điểm dài hạn"},{n:4,action:"Chin tuck + tư thế đầu thẳng",impact:"+0.3–0.5 điểm ngay lập tức"},{n:5,action:"Chụp ảnh lại với ánh sáng tự nhiên",impact:"Ảnh tốt hơn 200%"}];t5.innerHTML=top5.map(item=>`<div style="display:flex;align-items:center;gap:10px;padding:clamp(7px,1.2vw,12px) 0;border-block-end:1px solid var(--line-soft);"><span style="font-family:'Fraunces',serif;font-size:var(--text-xl);font-weight:700;color:var(--glowup);inline-size:24px;flex-shrink:0;">${item.n}</span><span style="flex:1;min-inline-size:0;"><b style="display:block;font-size:var(--text-xs);line-height:1.3;">${item.action}</b></span><span style="font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);color:var(--hoa);font-weight:700;white-space:nowrap;flex-shrink:0;">${item.impact}</span></div>`).join("")+`<div style="margin-block-start:12px;padding:10px;background:var(--glowup-soft);border-radius:var(--radius-sm);font-size:var(--text-xs);color:var(--glowup);font-weight:700;text-align:center;">🎯 Điều tạo khác biệt lớn nhất: Kiểu tóc + Giảm mỡ mặt = 70% ấn tượng tổng thể</div>`;}
 }
 
-/* ============================================================
-   MODULE: MUSIC — nhạc nền gợi ý khi tự học
-   ============================================================ */
-const MUSIC_TRACKS = [
-  {id:"_dD7Vwy8U5o", title:"Homesick (prod. Primary)", note:"Weak Hero Class 1"},
+function wireGlowupParts(cat){
+  const grid=document.getElementById("glowupPartsGrid");
+  if(!grid)return;
+  const filtered=cat==="all"?GLOWUP_PARTS:GLOWUP_PARTS.filter(p=>p.cat===cat);
+  const catColors={urgent:"--glowup",mid:"--anh",good:"--hoa",longterm:"--de"};
+  grid.innerHTML=`<div class="analysis-grid">`+filtered.map(p=>{const c=catColors[p.cat]||"--ink";const sc=glowupScoreColor(p.score);return`<div class="card" style="border-inline-start:3px solid var(${c});"><div style="display:flex;align-items:center;justify-content:space-between;margin-block-end:6px;"><h4 style="font-family:'Fraunces',serif;font-size:var(--text-sm);margin:0;color:var(${c});">${p.part}</h4><span style="font-family:'Fraunces',serif;font-size:var(--text-lg);font-weight:700;color:var(${sc});">${p.score}/10</span></div><div style="font-size:var(--text-2xs);line-height:1.6;">${p.strength!=="—"?`<div style="color:var(--hoa);margin-block-end:3px;">✅ ${p.strength}</div>`:""}<div style="color:var(--red-flag);margin-block-end:3px;">⚠️ ${p.weak}</div><div style="background:var(--paper-soft);border-radius:4px;padding:4px 6px;margin-block-start:5px;color:var(--ink);font-weight:700;">→ ${p.fix}</div></div></div>`;}).join("")+`</div>`;}
+
+/* ===== MUSIC ===== */
+const DEFAULT_MUSIC_LIST=[
+  {url:"https://www.youtube.com/watch?v=_dD7Vwy8U5o",title:"Homesick (prod. Primary)",note:"Weak Hero Class 1"},
 ];
-function buildMusic(){
-  const t = MUSIC_TRACKS[0];
-  return `
+function getMusicList(){try{const s=storageGet("choa_music_list");return s?JSON.parse(s):DEFAULT_MUSIC_LIST;}catch(e){return DEFAULT_MUSIC_LIST;}}
+function setMusicList(arr){storageSet("choa_music_list",JSON.stringify(arr));}
+function getActiveMusic(){try{return parseInt(storageGet("choa_music_active")||"0");}catch(e){return 0;}}
+function setActiveMusic(i){storageSet("choa_music_active",String(i));}
+function extractYoutubeId(url){
+  if(!url)return null;
+  url=url.trim();
+  // youtu.be/ID
+  let m=url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+  if(m)return m[1];
+  // youtube.com/watch?v=ID or embed/ID
+  m=url.match(/(?:v=|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  if(m)return m[1];
+  // raw 11-char ID
+  if(/^[a-zA-Z0-9_-]{11}$/.test(url))return url;
+  return null;
+}
+function buildMusic(){return`
   <h2 class="display panel-title">Nhạc Nền</h2>
-  <p class="lead">Một gợi ý để mở khi tự học — có thể đổi sang playlist khác bất cứ lúc nào.</p>
-  <div class="card">
+  <p class="lead">Dán link YouTube vào để thêm nhạc — danh sách được lưu trên thiết bị.</p>
+
+  <div class="card" style="margin-block-end:clamp(8px,1.2vw,14px);">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);font-weight:700;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-block-end:10px;">➕ Thêm nhạc mới</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="musicUrlInput" type="url" placeholder="Dán link YouTube vào đây…"
+        style="flex:1;min-inline-size:200px;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--text-xs);padding:clamp(8px,1.2vw,10px) clamp(10px,1.5vw,14px);border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper-soft);color:var(--ink);outline:none;"
+        oninput="this.style.borderColor='var(--line)'" aria-label="Link YouTube">
+      <input id="musicTitleInput" type="text" placeholder="Tên bài (tùy chọn)"
+        style="flex:1;min-inline-size:140px;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--text-xs);padding:clamp(8px,1.2vw,10px) clamp(10px,1.5vw,14px);border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper-soft);color:var(--ink);outline:none;"
+        aria-label="Tên bài hát">
+      <button onclick="addMusicTrack()" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:var(--text-xs);padding:clamp(8px,1.2vw,10px) clamp(14px,2vw,20px);border-radius:var(--radius-sm);border:none;background:var(--ink);color:var(--card);cursor:pointer;white-space:nowrap;min-block-size:40px;">Thêm</button>
+    </div>
+    <div id="musicAddMsg" style="font-size:var(--text-2xs);margin-block-start:6px;min-block-size:16px;"></div>
+  </div>
+
+  <div id="musicPlayerArea"></div>
+  <div id="musicPlaylist" class="card" style="padding:clamp(10px,1.5vw,16px);"></div>
+  <div class="callout cool">💡 Nhạc không lời / lo-fi thường ít gây phân tâm hơn nhạc có lời khi cần tập trung giải bài khó (Hóa, Toán). Tắt nhạc khi luyện đề để giữ tập trung tối đa.</div>`;
+}
+function renderMusicPlayer(){
+  const list=getMusicList();
+  const active=Math.min(getActiveMusic(),list.length-1);
+  const track=list[active]||null;
+  const area=document.getElementById("musicPlayerArea");
+  if(!area)return;
+  if(!track){area.innerHTML="";return;}
+  const vid=extractYoutubeId(track.url);
+  area.innerHTML=`<div class="card" style="margin-block-end:clamp(8px,1.2vw,14px);">
     <div class="music-meta">
       <span class="mm-emoji icon-lg" aria-hidden="true">${ICONS.music}</span>
-      <div class="mm-text"><b>${t.title}</b><span>${t.note}</span></div>
+      <div class="mm-text"><b>${track.title||"YouTube Video"}</b><span>${track.note||""}</span></div>
     </div>
-    <div class="music-frame">
-      <iframe src="https://www.youtube.com/embed/${t.id}" title="${t.title}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-allowed" allowfullscreen loading="lazy"></iframe>
-    </div>
-  </div>
-  <div class="callout cool">💡 Nhạc không lời / lo-fi thường ít gây phân tâm hơn nhạc có lời khi cần tập trung giải bài khó (Hóa, Toán). Nếu thấy mất tập trung, thử tắt nhạc lúc luyện đề.</div>
-  `;
+    ${vid?`<div class="music-frame"><iframe src="https://www.youtube.com/embed/${vid}?autoplay=0" title="${track.title||'music'}" allow="accelerometer;encrypted-media;gyroscope;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`
+    :`<div style="padding:20px;text-align:center;color:var(--red-flag);font-size:var(--text-xs);">⚠️ Không nhận ra link YouTube này.</div>`}
+  </div>`;
+}
+function renderMusicPlaylist(){
+  const list=getMusicList();
+  const active=Math.min(getActiveMusic(),list.length-1);
+  const el=document.getElementById("musicPlaylist");
+  if(!el)return;
+  if(!list.length){el.innerHTML=`<div style="text-align:center;color:var(--ink-faint);font-size:var(--text-xs);padding:20px 0;">Chưa có bài nào — thêm link YouTube ở trên.</div>`;return;}
+  el.innerHTML=`<div style="font-family:'IBM Plex Mono',monospace;font-size:var(--text-2xs);font-weight:700;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-block-end:10px;">🎵 Danh sách (${list.length} bài)</div>`+
+  list.map((t,i)=>{
+    const isActive=i===active;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:clamp(6px,1vw,10px) 0;border-block-end:1px solid var(--line-soft);${isActive?"background:var(--hoa-soft);margin:0 -12px;padding-inline:12px;border-radius:var(--radius-sm);":""}" >
+      <button onclick="selectMusic(${i})" style="flex:1;text-align:start;background:none;border:none;cursor:pointer;padding:0;font-family:'Plus Jakarta Sans',sans-serif;min-inline-size:0;">
+        <span style="display:block;font-size:var(--text-xs);font-weight:${isActive?"800":"600"};color:${isActive?"var(--hoa)":"var(--ink)"};line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isActive?"▶ ":""}${t.title||("Bài "+(i+1))}</span>
+        ${t.note?`<span style="font-size:var(--text-2xs);color:var(--ink-soft);">${t.note}</span>`:""}
+      </button>
+      ${i>0||list.length>1?`<button onclick="removeMusic(${i})" title="Xóa" style="background:none;border:none;cursor:pointer;color:var(--ink-faint);font-size:var(--text-md);padding:4px;flex-shrink:0;line-height:1;" aria-label="Xóa bài này">✕</button>`:""}
+    </div>`;
+  }).join("");
+}
+function addMusicTrack(){
+  const urlEl=document.getElementById("musicUrlInput");
+  const titleEl=document.getElementById("musicTitleInput");
+  const msgEl=document.getElementById("musicAddMsg");
+  const url=(urlEl?.value||"").trim();
+  const title=(titleEl?.value||"").trim();
+  if(!url){if(msgEl)msgEl.innerHTML=`<span style="color:var(--red-flag);">⚠️ Vui lòng dán link YouTube vào.</span>`;return;}
+  const vid=extractYoutubeId(url);
+  if(!vid){if(msgEl)msgEl.innerHTML=`<span style="color:var(--red-flag);">⚠️ Không nhận ra link YouTube. Thử link dạng: youtube.com/watch?v=... hoặc youtu.be/...</span>`;if(urlEl)urlEl.style.borderColor="var(--red-flag)";return;}
+  const list=getMusicList();
+  list.push({url,title:title||"YouTube Video",note:""});
+  setMusicList(list);
+  setActiveMusic(list.length-1);
+  if(urlEl)urlEl.value="";
+  if(titleEl)titleEl.value="";
+  if(msgEl)msgEl.innerHTML=`<span style="color:var(--hoa);">✅ Đã thêm!</span>`;
+  setTimeout(()=>{if(msgEl)msgEl.innerHTML="";},2000);
+  renderMusicPlayer();
+  renderMusicPlaylist();
+}
+function selectMusic(i){
+  setActiveMusic(i);
+  renderMusicPlayer();
+  renderMusicPlaylist();
+}
+function removeMusic(i){
+  const list=getMusicList();
+  list.splice(i,1);
+  setMusicList(list);
+  let active=getActiveMusic();
+  if(active>=list.length)active=Math.max(0,list.length-1);
+  setActiveMusic(active);
+  renderMusicPlayer();
+  renderMusicPlaylist();
 }
 
-/* ============================================================
-   MODULE: STATISTICS — đếm ngược, progress ring, heatmap
-   ============================================================ */
-// Lịch thi vào lớp 10 (gồm vòng chuyên Hóa) năm học 2027–2028 CHƯA được Sở
-// GD&ĐT TP Huế công bố chính thức (thường công bố khoảng tháng 2–3 của năm
-// thi). Ngày dưới đây là DỰ KIẾN, suy từ quy luật các năm gần nhất (kỳ thi
-// thường rơi vào cuối tháng 5). Sửa lại hằng số này ngay khi có lịch chính thức.
-const EXAM_TARGET_DATE = "2027-05-28";
-const EXAM_TARGET_LABEL = "Thi vào lớp 10 (vòng chuyên Hóa) — Quốc Học Huế";
-const EXAM_TARGET_IS_ESTIMATE = true;
-
-function daysUntilExam(){
-  const target = new Date(EXAM_TARGET_DATE + "T00:00:00");
-  const now = new Date();
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((target - todayMidnight) / 86400000);
-}
-function countdownCardHTML(){
-  const days = daysUntilExam();
-  return `
-    <div class="countdown-card">
-      <span class="cd-icon icon-lg" aria-hidden="true">${ICONS.calendar}</span>
-      <div class="cd-body">
-        <span class="cd-label">${EXAM_TARGET_LABEL}</span>
-        <b class="cd-days">${days > 0 ? days : 0}</b>
-        <span class="cd-unit">${days > 0 ? "ngày nữa" : "đã qua mốc dự kiến"}</span>
-      </div>
-    </div>
-    ${EXAM_TARGET_IS_ESTIMATE ? `<p class="cd-note">⚠️ Ngày <b>dự kiến</b>, suy theo quy luật các năm trước — Sở GD&ĐT TP Huế thường công bố lịch chính thức vào khoảng tháng 2–3. Sửa hằng số <code>EXAM_TARGET_DATE</code> trong code khi có thông báo thật.</p>` : ""}
-  `;
-}
-
-function progressRingSVG(percent, size, strokeWidth){
-  size = size || 120;
-  strokeWidth = strokeWidth || 10;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - Math.max(0, Math.min(100, percent)) / 100);
-  const center = size / 2;
-  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="progress-ring" role="img" aria-label="Tiến độ hôm nay: ${Math.round(percent)}%">
-    <circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="var(--line)" stroke-width="${strokeWidth}"/>
-    <circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="var(--hoa)" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" transform="rotate(-90 ${center} ${center})" style="transition: stroke-dashoffset .4s ease;"/>
-    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" class="progress-ring-text">${Math.round(percent)}%</text>
-  </svg>`;
-}
-
-function todayCompletionStats(){
-  const phase = getPhase();
-  const dayId = phase==="summer" ? summerDayIdFor(new Date()) : schoolDayIdFor(new Date());
-  const dataset = (phase==="summer" ? SUMMER_DAYS : SCHOOL_DAYS).find(d=>d.id===dayId);
-  if(!dataset) return {done:0, total:0, percent:0};
-  const datasetId = (phase==="summer"?"sum":"sy")+dayId;
-  const day = getChecklist()[todayISO()] || {};
-  const done = Object.keys(day).filter(k=>k.startsWith(datasetId+"_") && day[k]).length;
-  const total = dataset.data.length;
-  return {done, total, percent: total ? (done/total*100) : 0};
-}
-
-function heatmapHTML(weeks){
-  weeks = weeks || 12;
-  const totalDays = weeks * 7;
-  const activity = getActivity();
-  const today = new Date();
-  today.setHours(0,0,0,0);
-  const dates = [];
-  for(let i = totalDays - 1; i >= 0; i--){
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    dates.push(d);
-  }
-  const leadPad = dates[0].getDay(); // số ô trống để cột đầu thẳng hàng theo thứ
-  let cells = "";
-  for(let i = 0; i < leadPad; i++){
-    cells += `<span class="hm-cell hm-empty" aria-hidden="true"></span>`;
-  }
-  const todayKey = todayISO(today);
-  dates.forEach(d=>{
-    const key = todayISO(d);
-    const count = activity[key] || 0;
-    let level = 0;
-    if(count >= 1) level = 1;
-    if(count >= 4) level = 2;
-    if(count >= 8) level = 3;
-    if(count >= 14) level = 4;
-    const isToday = key === todayKey;
-    cells += `<span class="hm-cell hm-l${level}${isToday ? " hm-today" : ""}" title="${d.getDate()}/${d.getMonth()+1}: ${count} việc đã tick"></span>`;
-  });
-  return `<div class="heatmap-grid">${cells}</div>`;
-}
-
-function buildStats(){
-  return `
+/* ===== STATS ===== */
+const EXAM_TARGET_DATE="2027-05-28";
+const EXAM_TARGET_LABEL="Thi vào lớp 10 (vòng chuyên Hóa) — Quốc Học Huế";
+const EXAM_TARGET_IS_ESTIMATE=true;
+function daysUntilExam(){const target=new Date(EXAM_TARGET_DATE+"T00:00:00");const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.round((target-t)/86400000);}
+function countdownCardHTML(){const days=daysUntilExam();return`<div class="countdown-card"><span class="cd-icon icon-lg" aria-hidden="true">${ICONS.calendar}</span><div class="cd-body"><span class="cd-label">${EXAM_TARGET_LABEL}</span><b class="cd-days">${days>0?days:0}</b><span class="cd-unit">${days>0?"ngày nữa":"đã qua mốc dự kiến"}</span></div></div>${EXAM_TARGET_IS_ESTIMATE?`<p class="cd-note">⚠️ Ngày <b>dự kiến</b> — Sở GD&ĐT TP Huế thường công bố lịch chính thức vào tháng 2–3. Sửa hằng số <code>EXAM_TARGET_DATE</code> khi có thông báo thật.</p>`:""}`;}
+function progressRingSVG(percent,size,strokeWidth){size=size||120;strokeWidth=strokeWidth||10;const radius=(size-strokeWidth)/2;const circumference=2*Math.PI*radius;const offset=circumference*(1-Math.max(0,Math.min(100,percent))/100);const center=size/2;return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="progress-ring" role="img" aria-label="Tiến độ hôm nay: ${Math.round(percent)}%"><circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="var(--line)" stroke-width="${strokeWidth}"/><circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="var(--hoa)" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" transform="rotate(-90 ${center} ${center})" style="transition: stroke-dashoffset .4s ease;"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" class="progress-ring-text">${Math.round(percent)}%</text></svg>`;}
+function todayCompletionStats(){const phase=getPhase();const dayId=phase==="summer"?summerDayIdFor(new Date()):schoolDayIdFor(new Date());const dataset=(phase==="summer"?SUMMER_DAYS:SCHOOL_DAYS).find(d=>d.id===dayId);if(!dataset)return{done:0,total:0,percent:0};const datasetId=(phase==="summer"?"sum":"sy")+dayId;const day=getChecklist()[todayISO()]||{};const done=Object.keys(day).filter(k=>k.startsWith(datasetId+"_")&&day[k]).length;const total=dataset.data.length;return{done,total,percent:total?(done/total*100):0};}
+function heatmapHTML(weeks){weeks=weeks||12;const totalDays=weeks*7;const activity=getActivity();const today=new Date();today.setHours(0,0,0,0);const dates=[];for(let i=totalDays-1;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);dates.push(d);}const leadPad=dates[0].getDay();let cells="";for(let i=0;i<leadPad;i++)cells+=`<span class="hm-cell hm-empty" aria-hidden="true"></span>`;const todayKey=todayISO(today);dates.forEach(d=>{const key=todayISO(d);const count=activity[key]||0;let level=0;if(count>=1)level=1;if(count>=4)level=2;if(count>=8)level=3;if(count>=14)level=4;const isToday=key===todayKey;cells+=`<span class="hm-cell hm-l${level}${isToday?" hm-today":""}" title="${d.getDate()}/${d.getMonth()+1}: ${count} việc đã tick"></span>`;});return`<div class="heatmap-grid">${cells}</div>`;}
+function buildStats(){return`
   <h2 class="display panel-title">Thống Kê</h2>
   <p class="lead">Đếm ngược đến kỳ thi, tiến độ hôm nay, và nếp giữ thói quen theo thời gian.</p>
-
   <div class="card" id="countdownCard"></div>
-
   <h3 class="sectiontitle"><span class="dot" aria-hidden="true"></span>Hôm nay</h3>
   <div class="card" id="statsToday"></div>
-
   <h3 class="sectiontitle"><span class="dot" style="background:var(--toan);" aria-hidden="true"></span>12 tuần gần đây</h3>
-  <div class="card">
-    <div class="heatmap-wrap" id="heatmapWrap"></div>
-    <div class="legend" style="margin-block-start:10px;">
-      <div class="item"><span class="sw" style="background:var(--line-soft);" aria-hidden="true"></span>0 việc</div>
-      <div class="item"><span class="sw" style="background:var(--hoa-soft);" aria-hidden="true"></span>1–3</div>
-      <div class="item"><span class="sw" style="background:color-mix(in srgb, var(--hoa) 60%, var(--hoa-soft));" aria-hidden="true"></span>4–13</div>
-      <div class="item"><span class="sw" style="background:var(--hoa);" aria-hidden="true"></span>14+</div>
-    </div>
-  </div>
-  `;
-}
-function wireStats(){
-  const cd = document.getElementById("countdownCard");
-  if(cd) cd.innerHTML = countdownCardHTML();
-  const st = document.getElementById("statsToday");
-  if(st){
-    const s = todayCompletionStats();
-    st.innerHTML = `
-      <div class="stats-today-inner">
-        ${progressRingSVG(s.percent)}
-        <div class="st-info">
-          <b>${s.done}/${s.total} việc đã hoàn thành</b>
-          <span class="st-streak">${ICONS.flame} ${getStreak()} ngày liên tục giữ nếp</span>
-        </div>
-      </div>`;
-  }
-  const hm = document.getElementById("heatmapWrap");
-  if(hm) hm.innerHTML = heatmapHTML(12);
-}
+  <div class="card"><div class="heatmap-wrap" id="heatmapWrap"></div><div class="legend" style="margin-block-start:10px;"><div class="item"><span class="sw" style="background:var(--line-soft);" aria-hidden="true"></span>0 việc</div><div class="item"><span class="sw" style="background:var(--hoa-soft);" aria-hidden="true"></span>1–3</div><div class="item"><span class="sw" style="background:color-mix(in srgb,var(--hoa) 60%,var(--hoa-soft));" aria-hidden="true"></span>4–13</div><div class="item"><span class="sw" style="background:var(--hoa);" aria-hidden="true"></span>14+</div></div></div>`;}
+function wireStats(){const cd=document.getElementById("countdownCard");if(cd)cd.innerHTML=countdownCardHTML();const st=document.getElementById("statsToday");if(st){const s=todayCompletionStats();st.innerHTML=`<div class="stats-today-inner">${progressRingSVG(s.percent)}<div class="st-info"><b>${s.done}/${s.total} việc đã hoàn thành</b><span class="st-streak">${ICONS.flame} ${getStreak()} ngày liên tục giữ nếp</span></div></div>`;}const hm=document.getElementById("heatmapWrap");if(hm)hm.innerHTML=heatmapHTML(12);}
 
-/* ============================================================
-   APP WIRING
-   ============================================================ */
-const main = document.getElementById("main");
-const navgroup = document.getElementById("navgroup");
-const mobileNav = document.getElementById("mobileNav");
-
-function navButtonHTML(item, idPrefix){
-  return `<button class="navbtn" data-target="${item.id}" id="${idPrefix}-${item.id}" role="tab" aria-selected="false" aria-controls="panel-${item.id}"><span class="ic" aria-hidden="true">${ICONS[item.icon]}</span>${item.label}</button>`;
-}
-NAV.forEach(item=>{
-  if(navgroup) navgroup.insertAdjacentHTML("beforeend", navButtonHTML(item,"nav"));
-  if(mobileNav) mobileNav.insertAdjacentHTML("beforeend", navButtonHTML(item,"mnav"));
-});
+/* ===== APP WIRING ===== */
+const main=document.getElementById("main");
+const navgroup=document.getElementById("navgroup");
+const mobileNav=document.getElementById("mobileNav");
+function navButtonHTML(item,idPrefix){return`<button class="navbtn" data-target="${item.id}" id="${idPrefix}-${item.id}" role="tab" aria-selected="false" aria-controls="panel-${item.id}"><span class="ic" aria-hidden="true">${ICONS[item.icon]}</span>${item.label}</button>`;}
+NAV.forEach(item=>{if(navgroup)navgroup.insertAdjacentHTML("beforeend",navButtonHTML(item,"nav"));if(mobileNav)mobileNav.insertAdjacentHTML("beforeend",navButtonHTML(item,"mnav"));});
 
 function renderPanel(id){
-  main.innerHTML = `<div class="panel active" id="panel-${id}" role="tabpanel" aria-label="${NAV.find(n=>n.id===id)?.label || ''}"></div>`;
-  const p = document.getElementById(`panel-${id}`);
-  if(id==="overview"){ p.innerHTML = buildOverview(); applyOverviewDynamic(); }
-  if(id==="summer"){ p.innerHTML = buildSummer(); wireSummer(); }
-  if(id==="school"){ p.innerHTML = buildSchool(); wireSchool(); }
-  if(id==="special"){ p.innerHTML = buildSpecial(); wireSpecial(); }
-  if(id==="stats"){ p.innerHTML = buildStats(); wireStats(); }
-  if(id==="music"){ p.innerHTML = buildMusic(); }
-  
-  window.scrollTo({top: 0, behavior: 'instant'});
-  if(main) main.scrollTop = 0;
-}
+  main.innerHTML=`<div class="panel active" id="panel-${id}" role="tabpanel" aria-label="${NAV.find(n=>n.id===id)?.label||''}"></div>`;
+  const p=document.getElementById(`panel-${id}`);
+  if(id==="overview"){p.innerHTML=buildOverview();applyOverviewDynamic();}
+  if(id==="summer"){p.innerHTML=buildSummer();wireSummer();}
+  if(id==="school"){p.innerHTML=buildSchool();wireSchool();}
+  if(id==="special"){p.innerHTML=buildSpecial();wireSpecial();}
+  if(id==="glowup"){p.innerHTML=buildGlowup();wireGlowup();}
+  if(id==="stats"){p.innerHTML=buildStats();wireStats();}
+  if(id==="music"){p.innerHTML=buildMusic();renderMusicPlayer();renderMusicPlaylist();}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(main)main.scrollTop=0;}
 
-function setActiveNav(id){
-  document.querySelectorAll(".navbtn").forEach(b=>{
-    const isActive = b.dataset.target === id;
-    b.classList.toggle("active", isActive);
-    b.setAttribute("aria-selected", isActive.toString());
-  });
-  
-  if(window.innerWidth <= 768){
-    const btn = document.getElementById(`mnav-${id}`);
-    if(btn) btn.scrollIntoView({behavior: 'instant', block: 'nearest', inline: 'center'});
-  }
-}
+function setActiveNav(id){document.querySelectorAll(".navbtn").forEach(b=>{const isActive=b.dataset.target===id;b.classList.toggle("active",isActive);b.setAttribute("aria-selected",isActive.toString());});if(window.innerWidth<=768){const btn=document.getElementById(`mnav-${id}`);if(btn)btn.scrollIntoView({behavior:'instant',block:'nearest',inline:'center'});}}
+function goTo(id){setActiveNav(id);renderPanel(id);}
+document.querySelectorAll(".navbtn").forEach(b=>{b.addEventListener("click",()=>goTo(b.dataset.target));});
 
-function goTo(id){
-  setActiveNav(id);
-  renderPanel(id);
-}
-
-document.querySelectorAll(".navbtn").forEach(b=>{
-  b.addEventListener("click", ()=>goTo(b.dataset.target));
-});
-
-/* Sub-tabs */
-const SUMMER_DAYS = [
-  {id:"A", label:"T2·4·6·7", data:sumA, note:"Ngày tự học toàn phần — khối thời gian dài nhất cho Hóa & Toán."},
-  {id:"B", label:"Thứ 3", data:sumB, note:"Học thêm TOÁN tối (19h30–21h00)."},
-  {id:"C", label:"Thứ 5", data:sumC, note:"Học thêm HÓA+TOÁN tối (17h00–21h00) — buổi dài nhất."},
-  {id:"D", label:"CN", data:sumD, note:"Học thêm HÓA chiều (17h00–19h00) — ngày phục hồi."},
+/* ===== SCHEDULE SUB-TABS ===== */
+const SUMMER_DAYS=[
+  {id:"A",label:"T2·4·6·7",data:sumA,note:"Ngày tự học toàn phần — khối thời gian dài nhất cho Hóa & Toán."},
+  {id:"B",label:"Thứ 3",data:sumB,note:"Học thêm TOÁN tối (19h30–21h00)."},
+  {id:"C",label:"Thứ 5",data:sumC,note:"Học thêm HÓA+TOÁN tối (17h00–21h00) — buổi dài nhất."},
+  {id:"D",label:"CN",data:sumD,note:"Học thêm HÓA chiều (17h00–19h00) — ngày phục hồi."},
 ];
-let summerActive = summerDayIdFor(new Date());
-function wireSummer(){
-  const pillrow = document.getElementById("summerPills");
-  if(!pillrow) return;
-  pillrow.innerHTML = SUMMER_DAYS.map(d=>`<button class="pill ${d.id===summerActive?'active':''}" data-day="${d.id}" role="tab" aria-selected="${d.id===summerActive}">${d.label}</button>`).join("");
-  pillrow.querySelectorAll(".pill").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      summerActive = btn.dataset.day;
-      pillrow.querySelectorAll(".pill").forEach(b=>{
-        b.classList.toggle("active", b.dataset.day===summerActive);
-        b.setAttribute("aria-selected", (b.dataset.day===summerActive).toString());
-      });
-      renderSummerTable();
-    });
-  });
-  renderSummerTable();
-}
-function renderSummerTable(){
-  const d = SUMMER_DAYS.find(x=>x.id===summerActive);
-  const el = document.getElementById("summerTable");
-  if(!el) return;
-  const isToday = getPhase()==="summer" && summerActive===summerDayIdFor(new Date());
-  const datasetId = "sum"+d.id;
-  el.innerHTML = `<div class="daynote">📌 ${d.note}</div>` +
-    (isToday ? progressNoteHTML(datasetId, d.data.length) : "") +
-    rowsToHTML(d.data, isToday ? {datasetId, highlightNow:true} : {});
-  if(isToday) wireRowChecks(el, datasetId);
-}
+let summerActive=summerDayIdFor(new Date());
+function wireSummer(){const pillrow=document.getElementById("summerPills");if(!pillrow)return;pillrow.innerHTML=SUMMER_DAYS.map(d=>`<button class="pill ${d.id===summerActive?"active":""}" data-day="${d.id}" role="tab" aria-selected="${d.id===summerActive}">${d.label}</button>`).join("");pillrow.querySelectorAll(".pill").forEach(btn=>{btn.addEventListener("click",()=>{summerActive=btn.dataset.day;pillrow.querySelectorAll(".pill").forEach(b=>{b.classList.toggle("active",b.dataset.day===summerActive);b.setAttribute("aria-selected",(b.dataset.day===summerActive).toString());});renderSummerTable();});});renderSummerTable();}
+function renderSummerTable(){const d=SUMMER_DAYS.find(x=>x.id===summerActive);const el=document.getElementById("summerTable");if(!el)return;const isToday=getPhase()==="summer"&&summerActive===summerDayIdFor(new Date());const datasetId="sum"+d.id;el.innerHTML=`<div class="daynote">📌 ${d.note}</div>`+(isToday?progressNoteHTML(datasetId,d.data.length):"")+rowsToHTML(d.data,isToday?{datasetId,highlightNow:true}:{});if(isToday)wireRowChecks(el,datasetId);}
 
-const SCHOOL_DAYS = [
-  {id:"N", label:"T2·4·6·7", data:syNormal, note:"Học chính khóa 7h00–11h30, không học thêm tối."},
-  {id:"T3", label:"Thứ 3", data:syT3, note:"Học thêm TOÁN tối (19h30–21h00)."},
-  {id:"T5", label:"Thứ 5", data:syT5, note:"Học thêm HÓA+TOÁN tối (17h00–21h00) — buổi dài nhất."},
-  {id:"S", label:"CN", data:sySun, note:"Ngày tự học quan trọng nhất tuần, học thêm Hóa chiều."},
+const SCHOOL_DAYS=[
+  {id:"N",label:"T2·4·6·7",data:syNormal,note:"Học chính khóa 7h00–11h30, không học thêm tối."},
+  {id:"T3",label:"Thứ 3",data:syT3,note:"Học thêm TOÁN tối (19h30–21h00)."},
+  {id:"T5",label:"Thứ 5",data:syT5,note:"Học thêm HÓA+TOÁN tối (17h00–21h00) — buổi dài nhất."},
+  {id:"S",label:"CN",data:sySun,note:"Ngày tự học quan trọng nhất tuần, học thêm Hóa chiều."},
 ];
-let schoolActive = schoolDayIdFor(new Date());
-function wireSchool(){
-  const pillrow = document.getElementById("schoolPills");
-  if(!pillrow) return;
-  pillrow.innerHTML = SCHOOL_DAYS.map(d=>`<button class="pill ${d.id===schoolActive?'active':''}" data-day="${d.id}" role="tab" aria-selected="${d.id===schoolActive}">${d.label}</button>`).join("");
-  pillrow.querySelectorAll(".pill").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      schoolActive = btn.dataset.day;
-      pillrow.querySelectorAll(".pill").forEach(b=>{
-        b.classList.toggle("active", b.dataset.day===schoolActive);
-        b.setAttribute("aria-selected", (b.dataset.day===schoolActive).toString());
-      });
-      renderSchoolTable();
-    });
-  });
-  renderSchoolTable();
-}
-function renderSchoolTable(){
-  const d = SCHOOL_DAYS.find(x=>x.id===schoolActive);
-  const el = document.getElementById("schoolTable");
-  if(!el) return;
-  const isToday = getPhase()==="school" && schoolActive===schoolDayIdFor(new Date());
-  const datasetId = "sy"+d.id;
-  el.innerHTML = `<div class="daynote">📌 ${d.note}</div>` +
-    (isToday ? progressNoteHTML(datasetId, d.data.length) : "") +
-    rowsToHTML(d.data, isToday ? {datasetId, highlightNow:true} : {});
-  if(isToday) wireRowChecks(el, datasetId);
-}
+let schoolActive=schoolDayIdFor(new Date());
+function wireSchool(){const pillrow=document.getElementById("schoolPills");if(!pillrow)return;pillrow.innerHTML=SCHOOL_DAYS.map(d=>`<button class="pill ${d.id===schoolActive?"active":""}" data-day="${d.id}" role="tab" aria-selected="${d.id===schoolActive}">${d.label}</button>`).join("");pillrow.querySelectorAll(".pill").forEach(btn=>{btn.addEventListener("click",()=>{schoolActive=btn.dataset.day;pillrow.querySelectorAll(".pill").forEach(b=>{b.classList.toggle("active",b.dataset.day===schoolActive);b.setAttribute("aria-selected",(b.dataset.day===schoolActive).toString());});renderSchoolTable();});});renderSchoolTable();}
+function renderSchoolTable(){const d=SCHOOL_DAYS.find(x=>x.id===schoolActive);const el=document.getElementById("schoolTable");if(!el)return;const isToday=getPhase()==="school"&&schoolActive===schoolDayIdFor(new Date());const datasetId="sy"+d.id;el.innerHTML=`<div class="daynote">📌 ${d.note}</div>`+(isToday?progressNoteHTML(datasetId,d.data.length):"")+rowsToHTML(d.data,isToday?{datasetId,highlightNow:true}:{});if(isToday)wireRowChecks(el,datasetId);}
 
-const SPECIAL_MODES = [
-  {id:"cram", label:"🚀 Nước rút", fn:specialCram},
-  {id:"low", label:"🔋 Mất động lực", fn:specialLow},
-  {id:"multi", label:"⚠️ Nhiều KT", fn:specialMulti},
+const SPECIAL_MODES=[
+  {id:"cram",label:"🚀 Nước rút",fn:specialCram},
+  {id:"low",label:"🔋 Mất động lực",fn:specialLow},
+  {id:"multi",label:"⚠️ Nhiều KT",fn:specialMulti},
 ];
-let specialActive = "cram";
-function wireSpecial(){
-  const pillrow = document.getElementById("specialPills");
-  if(!pillrow) return;
-  pillrow.innerHTML = SPECIAL_MODES.map(m=>`<button class="pill ${m.id===specialActive?'active':''}" data-m="${m.id}" role="tab" aria-selected="${m.id===specialActive}">${m.label}</button>`).join("");
-  pillrow.querySelectorAll(".pill").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      specialActive = btn.dataset.m;
-      pillrow.querySelectorAll(".pill").forEach(b=>{
-        b.classList.toggle("active", b.dataset.m===specialActive);
-        b.setAttribute("aria-selected", (b.dataset.m===specialActive).toString());
-      });
-      renderSpecialBody();
-    });
-  });
-  renderSpecialBody();
-}
-function renderSpecialBody(){
-  const m = SPECIAL_MODES.find(x=>x.id===specialActive);
-  const el = document.getElementById("specialBody");
-  if(!el) return;
-  el.innerHTML = m.fn();
-}
+let specialActive="cram";
+function wireSpecial(){const pillrow=document.getElementById("specialPills");if(!pillrow)return;pillrow.innerHTML=SPECIAL_MODES.map(m=>`<button class="pill ${m.id===specialActive?"active":""}" data-m="${m.id}" role="tab" aria-selected="${m.id===specialActive}">${m.label}</button>`).join("");pillrow.querySelectorAll(".pill").forEach(btn=>{btn.addEventListener("click",()=>{specialActive=btn.dataset.m;pillrow.querySelectorAll(".pill").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});btn.classList.add("active");btn.setAttribute("aria-selected","true");renderSpecialBody();});});renderSpecialBody();}
+function renderSpecialBody(){const m=SPECIAL_MODES.find(x=>x.id===specialActive);const el=document.getElementById("specialBody");if(!el)return;el.innerHTML=m.fn();}
 
-/* ============================================================
-   PHASE BANNER / SIDEBAR-FOOT / TODAY-CARD
-   Hiển thị giai đoạn (Hè/Năm học) + thứ hôm nay + streak,
-   tự nhận diện theo lịch nhưng có thể bấm để đổi tay nếu lệch
-   thực tế (vd. nghỉ hè sớm/muộn hơn dự kiến).
-   ============================================================ */
-function phaseBannerHTML(){
-  const phase = getPhase();
-  const today = new Date();
-  const dow = WEEKDAY_NAMES[today.getDay()];
-  const streak = getStreak();
-  const streakTxt = streak>0 ? `<span class="pb-streak">🔥 ${streak} ngày liên tục</span>` : `<span class="pb-streak">Bắt đầu hôm nay</span>`;
-  if(phase==="summer"){
-    return `🌴 Lịch Hè · ${dow} · còn ${daysUntilSep5(today)} ngày đến 5/9 ${streakTxt} <span class="pb-swap" aria-hidden="true">⇄</span>`;
-  }
-  return `🏫 Năm Học · ${dow} ${streakTxt} <span class="pb-swap" aria-hidden="true">⇄</span>`;
-}
-function renderPhaseBanner(){
-  const el = document.getElementById("phaseBanner");
-  if(!el) return;
-  el.innerHTML = phaseBannerHTML();
-  el.classList.add("show");
-}
-function sidebarFootHTML(){
-  const phase = getPhase();
-  const today = new Date();
-  const dow = WEEKDAY_NAMES[today.getDay()];
-  const streak = getStreak();
-  const body = phase==="summer"
-    ? `<b>Hiện tại:</b> đang nghỉ hè 🌴 — ${dow}. Lịch hè áp dụng đến hết <b>4/9</b> (còn ${daysUntilSep5(today)} ngày). Từ <b>5/9</b> chuyển sang lịch năm học.`
-    : `<b>Hiện tại:</b> đang trong năm học 🏫 — ${dow}.`;
-  const streakTxt = streak>0 ? `🔥 <b>${streak}</b> ngày liên tục giữ nếp.` : `Bắt đầu giữ nếp từ hôm nay 🔥`;
-  return `${body}<div style="margin-block-start:8px;">${streakTxt}</div>
-    <button type="button" class="phase-swap-btn" id="phaseSwapDesktop">⇄ Đổi chế độ Hè/Năm học</button>`;
-    const btn = document.getElementById('phaseSwapDesktop');
-}
-function renderSidebarFoot(){
-  const el = document.getElementById("sidebarFoot");
-  if(!el) return;
-  el.innerHTML = sidebarFootHTML();
-  const btn = document.getElementById("phaseSwapDesktop");
-  if(btn) btn.addEventListener("click", swapPhaseOverride);
-}
-function refreshPhaseBanner(){
-  renderPhaseBanner();
-  renderSidebarFoot();
-  const tc = document.getElementById("todayCard");
-  if(tc) tc.innerHTML = todayCardHTML();
-  const statSport = document.getElementById("statSport");
-  if(statSport) statSport.textContent = getPhase()==="summer" ? "4×30p" : "3×30p";
-}
-function swapPhaseOverride(){
-  phaseOverride = (getPhase()==="summer") ? "school" : "summer";
-  storageSet("choa_phase_override", phaseOverride);
-  summerActive = summerDayIdFor(new Date());
-  schoolActive = schoolDayIdFor(new Date());
-  refreshPhaseBanner();
-  const activePanel = document.querySelector(".panel.active");
-  if(activePanel && activePanel.id==="panel-summer") renderSummerTable();
-  if(activePanel && activePanel.id==="panel-school") renderSchoolTable();
-}
-function todayCardHTML(){
-  const phase = getPhase();
-  const today = new Date();
-  const dow = WEEKDAY_NAMES[today.getDay()];
-  const dayId = phase==="summer" ? summerDayIdFor(today) : schoolDayIdFor(today);
-  const dataset = (phase==="summer" ? SUMMER_DAYS : SCHOOL_DAYS).find(x=>x.id===dayId);
-  return `
-    <div class="tc-info">
-      <b>📅 Hôm nay: ${dow} · ${phase==="summer"?"Lịch Hè":"Lịch Năm Học"}</b>
-      <span>${dataset ? dataset.note : ""}</span>
-    </div>
-    <button type="button" class="tc-cta" id="todayCardCta">Xem lịch hôm nay →</button>
-    <span class="tc-meta">💾 Tích hoàn thành được tự lưu trên máy/trình duyệt này.</span>
-  `;
-}
-function applyOverviewDynamic(){
-  const statSport = document.getElementById("statSport");
-  if(statSport) statSport.textContent = getPhase()==="summer" ? "4×30p" : "3×30p";
-  const tc = document.getElementById("todayCard");
-  if(tc){
-    tc.innerHTML = todayCardHTML();
-    const cta = document.getElementById("todayCardCta");
-    if(cta) cta.addEventListener("click", goToToday);
-  }
-}
-function goToToday(){
-  if(getPhase()==="summer"){
-    summerActive = summerDayIdFor(new Date());
-    goTo("summer");
-  }else{
-    schoolActive = schoolDayIdFor(new Date());
-    goTo("school");
-  }
-}
+/* ===== PHASE BANNER ===== */
+function phaseBannerHTML(){const phase=getPhase();const today=new Date();const dow=WEEKDAY_NAMES[today.getDay()];const streak=getStreak();const streakTxt=streak>0?`<span class="pb-streak">🔥 ${streak} ngày liên tục</span>`:`<span class="pb-streak">Bắt đầu hôm nay</span>`;if(phase==="summer")return`🌴 Lịch Hè · ${dow} · còn ${daysUntilSep5(today)} ngày đến 5/9 ${streakTxt} <span class="pb-swap" aria-hidden="true">⇄</span>`;return`🏫 Năm Học · ${dow} ${streakTxt} <span class="pb-swap" aria-hidden="true">⇄</span>`;}
+function renderPhaseBanner(){const el=document.getElementById("phaseBanner");if(!el)return;el.innerHTML=phaseBannerHTML();el.classList.add("show");}
+function sidebarFootHTML(){const phase=getPhase();const today=new Date();const dow=WEEKDAY_NAMES[today.getDay()];const streak=getStreak();const body=phase==="summer"?`<b>Hiện tại:</b> đang nghỉ hè 🌴 — ${dow}. Lịch hè áp dụng đến hết <b>4/9</b> (còn ${daysUntilSep5(today)} ngày). Từ <b>5/9</b> chuyển sang lịch năm học.`:`<b>Hiện tại:</b> đang trong năm học 🏫 — ${dow}.`;const streakTxt=streak>0?`🔥 <b>${streak}</b> ngày liên tục giữ nếp.`:`Bắt đầu giữ nếp từ hôm nay 🔥`;return`${body}<div style="margin-block-start:8px;">${streakTxt}</div><button type="button" class="phase-swap-btn" id="phaseSwapDesktop">⇄ Đổi chế độ Hè/Năm học</button>`;}
+function renderSidebarFoot(){const el=document.getElementById("sidebarFoot");if(!el)return;el.innerHTML=sidebarFootHTML();const btn=document.getElementById("phaseSwapDesktop");if(btn)btn.addEventListener("click",swapPhaseOverride);}
+function refreshPhaseBanner(){renderPhaseBanner();renderSidebarFoot();const tc=document.getElementById("todayCard");if(tc)tc.innerHTML=todayCardHTML();const statSport=document.getElementById("statSport");if(statSport)statSport.textContent=getPhase()==="summer"?"4×30p":"3×30p";}
+function swapPhaseOverride(){phaseOverride=(getPhase()==="summer")?"school":"summer";storageSet("choa_phase_override",phaseOverride);summerActive=summerDayIdFor(new Date());schoolActive=schoolDayIdFor(new Date());refreshPhaseBanner();const activePanel=document.querySelector(".panel.active");if(activePanel&&activePanel.id==="panel-summer")renderSummerTable();if(activePanel&&activePanel.id==="panel-school")renderSchoolTable();}
+function todayCardHTML(){const phase=getPhase();const today=new Date();const dow=WEEKDAY_NAMES[today.getDay()];const dayId=phase==="summer"?summerDayIdFor(today):schoolDayIdFor(today);const dataset=(phase==="summer"?SUMMER_DAYS:SCHOOL_DAYS).find(x=>x.id===dayId);return`<div class="tc-info"><b>📅 Hôm nay: ${dow} · ${phase==="summer"?"Lịch Hè":"Lịch Năm Học"}</b><span>${dataset?dataset.note:""}</span></div><button type="button" class="tc-cta" id="todayCardCta">Xem lịch hôm nay →</button><span class="tc-meta">💾 Tích hoàn thành được tự lưu trên máy/trình duyệt này.</span>`;}
+function applyOverviewDynamic(){const statSport=document.getElementById("statSport");if(statSport)statSport.textContent=getPhase()==="summer"?"4×30p":"3×30p";const tc=document.getElementById("todayCard");if(tc){tc.innerHTML=todayCardHTML();const cta=document.getElementById("todayCardCta");if(cta)cta.addEventListener("click",goToToday);}}
+function goToToday(){if(getPhase()==="summer"){summerActive=summerDayIdFor(new Date());goTo("summer");}else{schoolActive=schoolDayIdFor(new Date());goTo("school");}}
 
-/* Orientation handling */
+/* ===== THEME TOGGLE ===== */
+function getTheme(){return storageGet("choa_theme")||"auto";}
+function applyTheme(t){if(t==="dark")document.documentElement.setAttribute("data-theme","dark");else if(t==="light")document.documentElement.setAttribute("data-theme","light");else document.documentElement.removeAttribute("data-theme");}
+function toggleTheme(){const t=getTheme();const next=t==="dark"?"light":"dark";storageSet("choa_theme",next);applyTheme(next);}
+document.getElementById("themeToggleMobile")?.addEventListener("click",toggleTheme);
+applyTheme(getTheme());
+
+/* ===== ORIENTATION ===== */
 let resizeTimer;
-window.addEventListener('orientationchange', ()=>{
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(()=>{
-    if(window.innerWidth <= 768){
-      const activePanel = document.querySelector('.panel.active');
-      if(activePanel){
-        const panelId = activePanel.id.replace('panel-', '');
-        const btn = document.getElementById(`mnav-${panelId}`);
-        if(btn) btn.scrollIntoView({behavior: 'instant', block: 'nearest', inline: 'center'});
-      }
-    }
-  }, 200);
-});
+window.addEventListener("orientationchange",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(window.innerWidth<=768){const activePanel=document.querySelector(".panel.active");if(activePanel){const panelId=activePanel.id.replace("panel-","");const btn=document.getElementById(`mnav-${panelId}`);if(btn)btn.scrollIntoView({behavior:"instant",block:"nearest",inline:"center"});}}},200);});
+document.addEventListener("dblclick",(e)=>{if(e.target.closest("button"))e.preventDefault();},{passive:false});
 
-/* Prevent double-tap zoom */
-document.addEventListener('dblclick', (e)=>{
-  if(e.target.closest('button')) e.preventDefault();
-}, {passive: false});
+/* ===== PHASE BANNER CLICK ===== */
+const phaseBannerBtn=document.getElementById("phaseBanner");
+if(phaseBannerBtn)phaseBannerBtn.addEventListener("click",swapPhaseOverride);
 
-/* Phase banner: bấm để đổi tay Hè/Năm học nếu lệch thực tế */
-const phaseBannerBtn = document.getElementById("phaseBanner");
-if(phaseBannerBtn) phaseBannerBtn.addEventListener("click", swapPhaseOverride);
-
-/* Init */
-phaseOverride = storageGet("choa_phase_override") || null;
-summerActive = summerDayIdFor(new Date());
-schoolActive = schoolDayIdFor(new Date());
+/* ===== INIT ===== */
+phaseOverride=storageGet("choa_phase_override")||null;
+summerActive=summerDayIdFor(new Date());
+schoolActive=schoolDayIdFor(new Date());
 renderPhaseBanner();
 renderSidebarFoot();
 goTo("overview");
 
-/* Cập nhật mỗi phút: streak, banner, và dòng "đang diễn ra" trong bảng */
-setInterval(()=>{
-  refreshPhaseBanner();
-  const activePanel = document.querySelector(".panel.active");
-  if(activePanel && activePanel.id==="panel-summer") renderSummerTable();
-  if(activePanel && activePanel.id==="panel-school") renderSchoolTable();
-}, 60000);
+setInterval(()=>{refreshPhaseBanner();const activePanel=document.querySelector(".panel.active");if(activePanel&&activePanel.id==="panel-summer")renderSummerTable();if(activePanel&&activePanel.id==="panel-school")renderSchoolTable();},60000);
 </script>
 </body>
 </html>
